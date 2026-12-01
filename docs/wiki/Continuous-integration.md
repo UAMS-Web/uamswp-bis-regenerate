@@ -1,4 +1,4 @@
-The plugin is public and runs its checks in GitHub Actions, from `.github/workflows/ci.yml`. It runs on every pull request, on every push to `main`, and by hand.
+The plugin is public and runs its checks in GitHub Actions, from `.github/workflows/ci.yml`. It runs on every pull request, on every push to `main`, weekly, and by hand.
 
 ## The jobs
 
@@ -17,7 +17,7 @@ The setup action (`.github/actions/setup/action.yml`) installs PHP 8.4 and the l
 
 - **A job added beside the call goes in the `needs:` list of `CI`.** The chain's `aggregate-needs` job fails the pull request when one is missing. Do not rename `CI`, and do not rename `checks` without changing that list.
 - **To take a newer chain, move the tag** in the `checks` call to the next release of `UAMS-Web/uams-ci-workflows`. Dependabot does not move it.
-- **Mutation testing runs on Linux.** A pull request or a push mutates the changed files under `includes/` and fails on any survivor (`--min=100`); a manual run mutates everything `composer mutate` covers. A survivor that cannot be killed carries a `@pest-mutate-ignore` annotation with its reason. The weekly pass is tracked separately.
+- **Mutation testing runs on Linux.** A pull request or a push mutates the changed files under `includes/` and fails on any survivor (`--min=100`); a manual run mutates everything `composer mutate` covers. A survivor that cannot be killed carries a `@pest-mutate-ignore` annotation with its reason. A weekly `schedule:` run (Mondays, 07:17 UTC) mutates everything on `main`, under the chain's default full-run timeout of 180 minutes; a pull request keeps the 45-minute default.
 
 ## Required checks
 
