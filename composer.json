@@ -46,7 +46,8 @@
         "test:refactor": "rector --dry-run --clear-cache",
         "pint": "pint",
         "test:pint": "pint --test",
-        "test:phpcs": "phpcs"
+        "test:phpcs": "phpcs",
+        "mutate": "pest --mutate --path=includes"
     },
     "scripts-descriptions": {
         "setup:integration": "Install the Integration suite's own Composer setup (PHPUnit 9.6, wp-phpunit, the polyfills).",
@@ -56,6 +57,7 @@
         "stan": "PHPStan at the level in phpstan.neon.dist, after installing the Integration setup it scans wp-phpunit from.",
         "test:refactor": "Rector dry run (the gate).",
         "test:pint": "Pint in check mode.",
+        "mutate": "Mutation testing over includes/, the plugin's source; the shared chain adds --min=100 and narrows --path to the changed files.",
         "test:phpcs": "WordPressCS security sniffs only."
     },
     "repositories": [{
