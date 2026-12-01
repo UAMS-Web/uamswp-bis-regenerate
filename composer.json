@@ -47,7 +47,7 @@
         "pint": "pint",
         "test:pint": "pint --test",
         "test:phpcs": "phpcs",
-        "mutate": "pest --mutate --path=includes"
+        "mutate": "pest tests/Unit --mutate --path=includes"
     },
     "scripts-descriptions": {
         "setup:integration": "Install the Integration suite's own Composer setup (PHPUnit 9.6, wp-phpunit, the polyfills).",
