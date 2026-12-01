@@ -8,6 +8,7 @@
     },
     "require-dev": {
         "brain/monkey": "^2.7",
+        "cweagans/composer-patches": "2.0",
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
         "laravel/pint": "^1.25",
         "pestphp/pest": "^5.3",
@@ -15,6 +16,7 @@
         "phpstan/phpstan": "^2.1",
         "rector/rector": "^2.5",
         "szepeviktor/phpstan-wordpress": "^2.0",
+        "uams-web/patches-pest-plugin-mutate": "1.6.1",
         "wp-coding-standards/wpcs": "^3.1"
     },
     "config": {
@@ -24,7 +26,8 @@
         "sort-packages": true,
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "pestphp/pest-plugin": true
+            "pestphp/pest-plugin": true,
+            "cweagans/composer-patches": true
         }
     },
     "scripts": {
@@ -54,5 +57,10 @@
         "test:refactor": "Rector dry run (the gate).",
         "test:pint": "Pint in check mode.",
         "test:phpcs": "WordPressCS security sniffs only."
-    }
+    },
+    "repositories": [{
+        "name": "patches-pest-plugin-mutate",
+        "type": "vcs",
+        "url": "https://github.com/UAMS-Web/patches-pest-plugin-mutate.git"
+    }]
 }
