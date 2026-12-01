@@ -28,8 +28,10 @@ jobs:
   checks:
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.19.2
     with:
-      # Mutation testing stays off until the coverage work is complete.
-      mutate: false
+      # Mutation testing runs over the plugin's source: the changed files on a pull request or a
+      # push, everything on a manual run. The main plugin file holds only the bootstrap require and
+      # the hook registration, which the Unit suite cannot reach without WordPress, so it is not listed.
+      mutate-paths: includes
       mutate-ignore-paths: includes
       floor-lint: true
       floor-lint-php: '8.2'
