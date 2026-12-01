@@ -24,7 +24,7 @@ function bis_attachment(int $id): WP_Post
     return new WP_Post((object) ['ID' => $id, 'post_mime_type' => 'image/jpeg']);
 }
 
-it('builds a nonced admin-post URL for one attachment', function (): void {
+it('builds an admin-post URL with a nonce for one attachment', function (): void {
     expect((new UAMSWP_BIS_Regenerate)->action_url(42))
         ->toBe('https://example.org/wp-admin/admin-post.php?action=uamswp_bis_regenerate&ids=42&_wpnonce=nonce-for-uamswp_bis_regenerate');
 });

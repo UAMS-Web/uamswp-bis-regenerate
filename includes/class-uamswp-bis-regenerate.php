@@ -259,7 +259,7 @@ final class UAMSWP_BIS_Regenerate
     }
 
     /**
-     * Nonced admin-post URL that regenerates one attachment.
+     * Admin-post URL, with a nonce, that regenerates one attachment.
      *
      * @param  int  $id  Attachment ID
      */

@@ -1,7 +1,6 @@
 name: CI
 
-# cspell:ignore phpcs
-
+# cspell:ignore phpcs mysqladmin pipefail proot
 # The shared job chain (UAMS-Web/uams-ci-workflows) runs the plugin's checks; the WordPress
 # integration matrix is not part of the chain, so it stays here beside the call. `CI`, the one
 # check a ruleset requires from this workflow, needs both. Add every new plain job to its
@@ -92,9 +91,24 @@ jobs:
 
       - run: composer test:integration
 
+  # cspell over the repository, as `npm run spell` runs it locally (the shared `spell-check` skill's
+  # job). It needs no PHP, so it stands beside the chain rather than in it, and `CI` needs it.
+  spell:
+    name: Spell check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run spell
+
   ci:
     name: CI
-    needs: [checks, integration]
+    needs: [checks, integration, spell]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
