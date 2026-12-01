@@ -12,7 +12,7 @@
         "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
         "laravel/pint": "^1.25",
         "pestphp/pest": "^5.3",
-        "php-stubs/wordpress-stubs": "^6.8",
+        "php-stubs/wordpress-stubs": "^7.1",
         "phpstan/phpstan": "^2.1",
         "rector/rector": "^2.5",
         "szepeviktor/phpstan-wordpress": "^2.0",
