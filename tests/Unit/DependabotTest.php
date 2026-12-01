@@ -103,3 +103,11 @@ it('runs every entry weekly', function (): void {
     expect(substr_count($yaml, 'package-ecosystem:'))->toBe(substr_count($yaml, 'interval: weekly'));
     expect(substr_count($yaml, 'package-ecosystem:'))->toBe(substr_count($yaml, 'day: monday'));
 });
+
+it('keeps the WordPress stubs on 6.x by ignoring their major updates', function (): void {
+    $yaml = (string) file_get_contents(dirname(__DIR__, 2).'/.github/dependabot.yml');
+    $composer = (string) file_get_contents(dirname(__DIR__, 2).'/composer.json');
+
+    expect($yaml)->toContain("- dependency-name: php-stubs/wordpress-stubs\n        update-types: ['version-update:semver-major']")
+        ->and($composer)->toContain('"php-stubs/wordpress-stubs": "^6.8"');
+});
