@@ -83,3 +83,13 @@ Every entry heading is `## YYYY-MM-DD`, a space, and a short title. Leave exactl
 **Rejected.** Triggering on a `v*` tag push, which has no release to upload to. Stamping the version into files, which would make the ZIP differ from the tagged commit.
 
 **Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/3
+
+## 2026-12-01 The default branch takes its rules from the organization rulesets, not a repository ruleset (#16)
+
+**Decision.** The shared settings script set the repository properties `ruleset_family` to `base` and `required_checks` to `pr-body` and `ci-aggregate`, and enabled Dependabot security updates. The organization rulesets now supply `deletion`, `non_fast_forward`, `pull_request` and the three required checks (`CI`, `Attribution footer`, `Closing keywords`). The repository's own ruleset, "main: pull request and CI required", which repeated those rules with the single check `CI`, was deleted once the effective rules read back correctly from the organization rulesets alone.
+
+**Why.** The script leaves a repository ruleset in place, so both would have applied, with the same `pull_request` parameters and a duplicate `CI` context. One source for the rules means a change to the standard reaches this repository without a second edit here.
+
+**Rejected.** Keeping the repository ruleset beside the organization ones, which duplicates every rule. Applying only the two properties, which the maintainer declined in favor of the script's full apply.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/16
