@@ -10,3 +10,4 @@
 /.* export-ignore
 /includes -export-ignore
 /uamswp-bis-regenerate.php -export-ignore
+/uninstall.php -export-ignore
