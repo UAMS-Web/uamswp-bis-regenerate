@@ -34,6 +34,15 @@ jobs:
       mutate-ignore-paths: includes
       floor-lint: true
       floor-lint-php: '8.2'
+      # Every shipped PHP file parses on the supported floor. tests/ runs only on the
+      # development PHP and may use its syntax.
+      floor-lint-command: |
+        set -euo pipefail
+        files=$(git ls-files '*.php' ':!:tests/**')
+        count=$(printf '%s\n' "$files" | grep -c . || true)
+        echo "Linting $count file(s) on $(php -r 'echo PHP_VERSION;')"
+        if [ "$count" -eq 0 ]; then echo "::error::No PHP files found to lint"; exit 1; fi
+        printf '%s\n' "$files" | while read -r f; do php -l "$f"; done
       download-archive: true
       phpcs: true
       pest-command: composer test:unit
