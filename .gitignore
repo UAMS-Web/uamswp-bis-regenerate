@@ -5,3 +5,4 @@
 /.phpunit.result.cache
 /tests/Integration/.phpunit.result.cache
 .DS_Store
+/build/
