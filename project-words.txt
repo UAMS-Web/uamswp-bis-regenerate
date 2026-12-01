@@ -10,9 +10,15 @@
 # `phpcs` and `phpversion` are the tool and the PHP function the same ci-reusable.yml names (the phpcs job and
 # its inputs, the coverage steps), and `strtolower` is the PHP function inside the Pest mutator name
 # `UnwrapStrtolower` that the pcov-setup skill quotes (UAMS-Web/uams-claude-skills#839).
+# UAMSWP BIS Regenerate (UAMS-Web/uamswp-bis-regenerate): `uamswp` is the plugin name, prefix and text domain.
+# `abspath`, `kses`, `unslash`, `untrailingslashit`, `wpdb` and `wpnonce` are the WordPress constant, functions,
+# class and request key the plugin and its tests name; they cannot be reworded.
+# `shivammathur` is the GitHub account that owns the setup-php action the setup action names.
+abspath
 ampcode
 cntrl
 frontmatter
+kses
 Larastan
 laravel
 Livewire
@@ -23,9 +29,15 @@ phpcs
 phpstan
 phpunit
 phpversion
+shivammathur
 sprintf
 Statamic
 strtolower
 UAMS
+uamswp
+unslash
+untrailingslashit
 wcag
 worktrees
+wpdb
+wpnonce

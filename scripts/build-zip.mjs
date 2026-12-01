@@ -31,20 +31,20 @@ const slug = 'uamswp-bis-regenerate';
  */
 export function zipPaths(zip) {
   // The end-of-central-directory record is the last 22 bytes unless a comment follows it.
-  let eocd = -1;
+  let endRecord = -1;
   for (let i = zip.length - 22; i >= Math.max(0, zip.length - 22 - 65535); i--) {
     if (zip.readUInt32LE(i) === 0x06054b50) {
-      eocd = i;
+      endRecord = i;
       break;
     }
   }
 
-  if (eocd < 0) {
+  if (endRecord < 0) {
     throw new Error('Not a ZIP: no end-of-central-directory record');
   }
 
-  const count = zip.readUInt16LE(eocd + 10);
-  let offset = zip.readUInt32LE(eocd + 16);
+  const count = zip.readUInt16LE(endRecord + 10);
+  let offset = zip.readUInt32LE(endRecord + 16);
   const paths = [];
 
   for (let n = 0; n < count; n++) {
