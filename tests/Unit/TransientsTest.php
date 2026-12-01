@@ -58,7 +58,7 @@ it('matches transients whose cached URL is inside bis-images/{ID}/', function ()
 });
 
 it('uses the folder name a bis_dir_path filter sets', function (): void {
-    Functions\expect('apply_filters')->once()->with('bis_dir_path', '/srv/uploads/sites/3/bis-images')->andReturn('/srv/cache/resized/');
+    Functions\expect('apply_filters')->once()->with('bis_dir_path', '/srv/uploads/sites/3'.DIRECTORY_SEPARATOR.'bis-images')->andReturn('/srv/cache/resized/');
 
     $wpdb = bis_wpdb();
     $wpdb->shouldReceive('prepare')->once()->with(Mockery::any(), Mockery::any(), Mockery::any(), '%/resized/12/%')->andReturn('PREPARED');

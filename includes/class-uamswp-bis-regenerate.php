@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+// The guard runs while this file loads, before any test starts, so a mutation test cannot reach it.
+// @pest-mutate-ignore: BooleanOrToBooleanAnd
 defined('ABSPATH') || exit;
 
 /**
@@ -93,8 +95,11 @@ final class UAMSWP_BIS_Regenerate
      */
     public static function parse_ids(string $raw): array
     {
+        // A limit of 0 means no limit, the same as -1, so no input tells them apart.
+        // @pest-mutate-ignore: IncrementInteger
+        $parts = preg_split('/[\s,]+/', $raw, -1, PREG_SPLIT_NO_EMPTY) ?: [];
         $ids = [];
-        foreach (preg_split('/[\s,]+/', $raw, -1, PREG_SPLIT_NO_EMPTY) ?: [] as $part) {
+        foreach ($parts as $part) {
             // A part that is not wholly digits ("12abc", "-5") is not an ID.
             if (preg_match('/^\d+$/', $part) !== 1) {
                 continue;
@@ -145,6 +150,8 @@ final class UAMSWP_BIS_Regenerate
             }
 
             $summary['done'][] = $id;
+            // Adding a bool to an int counts true as 1, so the cast changes nothing.
+            // @pest-mutate-ignore: RemoveIntegerCast
             $summary['folders'] += (int) $result['folder'];
             $summary['transients'] += $result['transients'];
         }
@@ -172,6 +179,8 @@ final class UAMSWP_BIS_Regenerate
     private function delete_folder(int $id): bool
     {
         $root = $this->bis_root();
+        // Without the guard the path becomes /{ID}, which is not a folder, so is_dir() answers false the same way.
+        // @pest-mutate-ignore: EmptyStringToNotEmpty, RemoveEarlyReturn
         if ($root === '') {
             return false;
         }
@@ -336,6 +345,8 @@ final class UAMSWP_BIS_Regenerate
 
         check_admin_referer(self::ACTION);
 
+        // Any other string than '' holds no digits, so parse_ids() returns the same empty list.
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
         $raw = isset($_REQUEST['ids']) && is_string($_REQUEST['ids'])
             ? sanitize_text_field(wp_unslash($_REQUEST['ids']))
             : '';
@@ -372,8 +383,12 @@ final class UAMSWP_BIS_Regenerate
         $done = self::int_list($summary['done'] ?? []);
         $skipped = self::int_list($summary['skipped'] ?? []);
         $folders = $summary['folders'] ?? null;
+        // The count only reaches a %d placeholder, which reads a numeric string as the same integer.
+        // @pest-mutate-ignore: RemoveIntegerCast
         $folders = is_numeric($folders) ? (int) $folders : 0;
         $transients = $summary['transients'] ?? null;
+        // The count only reaches a %d placeholder, which reads a numeric string as the same integer.
+        // @pest-mutate-ignore: RemoveIntegerCast
         $transients = is_numeric($transients) ? (int) $transients : 0;
         $messages = [];
 
@@ -391,6 +406,8 @@ final class UAMSWP_BIS_Regenerate
             $messages[] = sprintf(
                 /* translators: %d: cached entry count */
                 __('Cleared %d cached empty result(s).', 'uamswp-bis-regenerate'),
+                // The count only reaches a %d placeholder, which reads a numeric string as the same integer.
+                // @pest-mutate-ignore: RemoveIntegerCast
                 (int) $summary['empty']
             );
         }
@@ -445,11 +462,10 @@ final class UAMSWP_BIS_Regenerate
 
         // Display only: the summary changes nothing, and every value in it is escaped below.
         // PHP has already decoded the query string, so $_GET holds the JSON itself.
+        // Any other string than '' fails to decode as an array just below, so the default's value is not observable.
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $raw = isset($_GET[self::NOTICE_ARG]) && is_string($_GET[self::NOTICE_ARG]) ? sanitize_text_field(wp_unslash($_GET[self::NOTICE_ARG])) : '';
-        if ($raw === '') {
-            return;
-        }
 
         $summary = json_decode($raw, true);
         if (! is_array($summary)) {
@@ -567,11 +583,15 @@ final class UAMSWP_BIS_Regenerate
             return;
         }
 
+        // The is_string() check above makes the empty default unreachable.
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
         $nonce = is_string($_GET['bis_nonce']) ? sanitize_text_field(wp_unslash($_GET['bis_nonce'])) : '';
         if ($nonce === '' || wp_verify_nonce($nonce, 'delete_bis_image') === false) {
             return;
         }
 
+        // The is_string() check above makes the empty default unreachable.
+        // @pest-mutate-ignore: EmptyStringToNotEmpty
         $raw_ids = is_string($_GET['ids']) ? sanitize_text_field(wp_unslash($_GET['ids'])) : '';
         foreach (self::parse_ids($raw_ids) as $id) {
             $this->delete_transients_for($id);
