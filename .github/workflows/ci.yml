@@ -1,6 +1,6 @@
 name: CI
 
-# cspell:ignore phpcs mysqladmin pipefail proot
+# cspell:ignore phpcs mysqladmin proot
 # The shared job chain (UAMS-Web/uams-ci-workflows) runs the plugin's checks; the WordPress
 # integration matrix is not part of the chain, so it stays here beside the call. `CI`, the one
 # check a ruleset requires from this workflow, needs both. Add every new plain job to its

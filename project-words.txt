@@ -14,6 +14,7 @@
 # `abspath`, `kses`, `unslash`, `untrailingslashit`, `wpdb` and `wpnonce` are the WordPress constant, functions,
 # class and request key the plugin and its tests name; they cannot be reworded.
 # `shivammathur` is the GitHub account that owns the setup-php action the setup action names.
+# `pipefail` is the shell option `set -o pipefail` in the byte-for-byte workflow copies (assign-author.yml, ci.yml).
 abspath
 ampcode
 cntrl
@@ -29,6 +30,7 @@ phpcs
 phpstan
 phpunit
 phpversion
+pipefail
 shivammathur
 sprintf
 Statamic
