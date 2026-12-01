@@ -14,6 +14,12 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # The stubs stay on 6.x to match the WordPress 6.8 floor in the plugin header and the pin the
+      # shared code-quality standard sets (^6.8). Stubs 7.x describe functions newer than the floor,
+      # so PHPStan would accept calls a 6.8 site lacks. Lift this ignore when the floor moves to 7.x.
+      - dependency-name: php-stubs/wordpress-stubs
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: composer
     directory: /tests/Integration
