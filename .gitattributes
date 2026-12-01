@@ -11,3 +11,6 @@
 /includes -export-ignore
 /uamswp-bis-regenerate.php -export-ignore
 /uninstall.php -export-ignore
+
+# The decision log grows by appended entries, so two branches that each add one merge by keeping both.
+docs/DECISIONS.md merge=union
