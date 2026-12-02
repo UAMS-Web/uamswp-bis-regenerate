@@ -4,7 +4,7 @@ Tags: images, better image sizes, media, cache
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -26,6 +26,12 @@ Users with `manage_options` or `regenerate_images` can run it. It requires the B
 2. Deploy the plugin folder to `/wp-content/plugins/` and activate it on the Plugins screen.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: on a PHP older than 8.2, the plugin shows an admin notice and does not load, instead of stopping with a fatal error.
+* The license is now GPL-3.0-or-later (it was GPL-2.0-or-later). The `LICENSE` file and the header carry the new text.
+* The plugin header credits UAMS Web Services and names its update and license URIs. The README lists the developers.
+* Internal tidying so mutation tests can check the code. No other change to what the plugin does.
 
 = 1.0.0 =
 * First version.
