@@ -2,7 +2,7 @@
     "name": "uams-web/uamswp-bis-regenerate",
     "description": "Clears Better Image Sizes files and the uams-2020 theme's image_sizer transients for one image so it is resized again.",
     "type": "wordpress-plugin",
-    "license": "GPL-2.0-or-later",
+    "license": "GPL-3.0-or-later",
     "require": {
         "php": ">=8.2"
     },
