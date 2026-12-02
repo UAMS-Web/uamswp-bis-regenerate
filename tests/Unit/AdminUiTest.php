@@ -102,12 +102,62 @@ it('passes another bulk action, or a user who cannot regenerate, straight throug
 
 it('adds the Tools page only for a user who can regenerate', function (bool $can, int $times): void {
     when('current_user_can')->justReturn($can);
+    unset($GLOBALS['submenu']);
     Functions\expect('add_management_page')
         ->times($times)
-        ->with('Regenerate BIS image', 'Regenerate BIS image', 'upload_files', 'uamswp-bis-regenerate', Mockery::type('array'));
+        ->with('Better image sizes (Regenerate)', 'Better image sizes (Regenerate)', 'upload_files', 'uamswp-bis-regenerate', Mockery::type('array'), null);
 
     (new UAMSWP_BIS_Regenerate)->add_tools_page();
 })->with([
     'allowed' => [true, 1],
     'not allowed' => [false, 0],
 ]);
+
+/**
+ * Sets the Tools submenu WordPress would hold, as $submenu['tools.php'].
+ *
+ * @param  array<mixed>  $submenu  The submenu items
+ */
+function bis_tools_submenu(array $submenu): void
+{
+    $GLOBALS['submenu'] = ['tools.php' => $submenu];
+}
+
+it('places the page directly after the Better Image Sizes entry in the Tools submenu', function (array $submenu, int|null $position): void {
+    when('current_user_can')->justReturn(true);
+    bis_tools_submenu($submenu);
+    Functions\expect('add_management_page')->once()->with(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any(), $position);
+
+    (new UAMSWP_BIS_Regenerate)->add_tools_page();
+})->with([
+    'in the middle' => [[['Available Tools', 'import', 'tools.php'], ['Better image sizes', 'read', 'better-image-sizes/better-image-sizes.php'], ['Export', 'export', 'export.php']], 2],
+    'first' => [[['Better image sizes', 'read', 'better-image-sizes/better-image-sizes.php'], ['Export', 'export', 'export.php']], 1],
+    'last' => [[['Export', 'export', 'export.php'], ['Import', 'import', 'import.php'], ['Better image sizes', 'read', 'better-image-sizes/better-image-sizes.php']], 3],
+    'absent' => [[['Export', 'export', 'export.php'], ['Import', 'import', 'import.php']], null],
+    'an empty submenu' => [[], null],
+    'a title match is not the entry' => [[['Better image sizes', 'read', 'another/plugin.php']], null],
+]);
+
+it('leaves the page at the end when the Tools submenu is missing or not a list', function (mixed $submenu): void {
+    when('current_user_can')->justReturn(true);
+    $GLOBALS['submenu'] = $submenu;
+    Functions\expect('add_management_page')->once()->with(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any(), null);
+
+    (new UAMSWP_BIS_Regenerate)->add_tools_page();
+})->with([
+    'no submenu' => [null],
+    'no Tools entry' => [['options-general.php' => []]],
+    'a Tools entry that is not a list' => [['tools.php' => 'x']],
+]);
+
+it('skips a submenu item that is not a list', function (): void {
+    when('current_user_can')->justReturn(true);
+    bis_tools_submenu(['broken', ['Better image sizes', 'read', 'better-image-sizes/better-image-sizes.php']]);
+    Functions\expect('add_management_page')->once()->with(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any(), 2);
+
+    (new UAMSWP_BIS_Regenerate)->add_tools_page();
+});
+
+afterEach(function (): void {
+    unset($GLOBALS['submenu']);
+});

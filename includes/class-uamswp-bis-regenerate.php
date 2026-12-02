@@ -19,6 +19,9 @@ final class UAMSWP_BIS_Regenerate
     /** Admin page slug under Tools. */
     public const PAGE_SLUG = 'uamswp-bis-regenerate';
 
+    /** The menu entry Better Image Sizes adds under Tools: its plugin file, which it uses as the slug. */
+    public const BIS_MENU_SLUG = 'better-image-sizes/better-image-sizes.php';
+
     /** The admin-post action, the nonce action and the bulk action. */
     public const ACTION = 'uamswp_bis_regenerate';
 
@@ -41,7 +44,8 @@ final class UAMSWP_BIS_Regenerate
      */
     public function register_hooks(): void
     {
-        add_action('admin_menu', [$this, 'add_tools_page']);
+        // Late, so the Better Image Sizes entry (priority 10) is in the Tools submenu when ours is placed after it.
+        add_action('admin_menu', [$this, 'add_tools_page'], 99);
         add_action('admin_post_'.self::ACTION, [$this, 'handle_request']);
         add_action('admin_notices', [$this, 'render_notice']);
         add_filter('media_row_actions', [$this, 'add_row_action'], 10, 2);
@@ -281,7 +285,7 @@ final class UAMSWP_BIS_Regenerate
     }
 
     /**
-     * Adds the page under Tools.
+     * Adds the page under Tools, directly after the Better Image Sizes entry when there is one.
      */
     public function add_tools_page(): void
     {
@@ -290,12 +294,34 @@ final class UAMSWP_BIS_Regenerate
         }
 
         add_management_page(
-            __('Regenerate BIS image', 'uamswp-bis-regenerate'),
-            __('Regenerate BIS image', 'uamswp-bis-regenerate'),
+            __('Better image sizes (Regenerate)', 'uamswp-bis-regenerate'),
+            __('Better image sizes (Regenerate)', 'uamswp-bis-regenerate'),
             'upload_files',
             self::PAGE_SLUG,
-            [$this, 'render_tools_page']
+            [$this, 'render_tools_page'],
+            $this->position_after_better_image_sizes()
         );
+    }
+
+    /**
+     * The Tools submenu position directly after the Better Image Sizes entry.
+     *
+     * @return int|null Null when that entry is absent, which leaves the page at the end of the submenu
+     */
+    private function position_after_better_image_sizes(): ?int
+    {
+        global $submenu;
+
+        $items = is_array($submenu) && is_array($submenu['tools.php'] ?? null) ? $submenu['tools.php'] : [];
+        $position = 0;
+        foreach ($items as $item) {
+            $position++;
+            if (is_array($item) && ($item[2] ?? null) === self::BIS_MENU_SLUG) {
+                return $position;
+            }
+        }
+
+        return null;
     }
 
     /**

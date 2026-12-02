@@ -24,6 +24,13 @@ it('registers every action on its own instance', function (string $hook, string 
     ['delete_attachment', 'on_delete_attachment'],
 ]);
 
+it('adds the Tools page late, after Better Image Sizes adds its entry', function (): void {
+    $plugin = new UAMSWP_BIS_Regenerate;
+    $plugin->register_hooks();
+
+    expect(has_action('admin_menu', [$plugin, 'add_tools_page']))->toBe(99);
+});
+
 it('registers every filter on its own instance', function (string $hook, string $method): void {
     $plugin = new UAMSWP_BIS_Regenerate;
     $plugin->register_hooks();
