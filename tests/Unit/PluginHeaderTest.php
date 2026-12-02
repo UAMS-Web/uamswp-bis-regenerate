@@ -6,7 +6,7 @@
  * fails here instead of reaching a release.
  *
  * Written after the template's tests/Unit/PluginHeaderTest.php, trimmed to the fields this
- * plugin declares (it has no Author URI and no version constant) and extended to compare the
+ * plugin declares (it has no Author URI) and extended to compare the
  * header with composer.json and readme.txt.
  *
  * @see uamswp-bis-regenerate.php
