@@ -4,7 +4,7 @@ The plugin is public and runs its checks in GitHub Actions, from `.github/workfl
 
 | Job | What it runs | Notes |
 | --- | --- | --- |
-| `checks` | The shared chain in `UAMS-Web/uams-ci-workflows`, pinned to the tag `v0.19.2` | Linux only (the chain's default), mutation testing on over `includes/`, plus the plugin jobs: floor lint on PHP 8.2, the download-archive check and phpcs. The unit suite runs as `composer test:unit`. Its checks report as `checks / <job name> (<operating system>)`. |
+| `checks` | The shared chain in `UAMS-Web/uams-ci-workflows`, pinned to the tag `v0.20.0` | Linux only (the chain's default), mutation testing on over `includes/`, plus the plugin jobs: floor lint on PHP 8.2, the download-archive check and phpcs. The unit suite runs as `composer test:unit`. Its checks report as `checks / <job name> (<operating system>)`. |
 | `integration` | `composer test:integration`, single site and multisite | A plain job beside the call, because its MySQL service and WordPress download are not in the chain. It downloads WordPress 7.1, the version `tests/Integration/composer.json` pins `wp-phpunit` to. |
 | `spell` | `npm ci`, then `npm run spell` | cspell over the repository with `cspell.json` and `project-words.txt`. It refuses a run that checked fewer than 20 files. A flagged word is reworded first; a dictionary entry needs a stated reason. |
 | `CI` | Reads the results of `checks`, `integration` and `spell` | The one check a ruleset requires from this workflow. It runs `if: always()` and fails unless every needed job reports `success`; a `skipped` or `cancelled` job fails it. |
