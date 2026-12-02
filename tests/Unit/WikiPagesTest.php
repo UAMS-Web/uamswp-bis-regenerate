@@ -11,6 +11,7 @@ declare(strict_types=1);
 /** The pages this plugin's wiki has, besides the sidebar and footer. */
 const WIKI_TEST_PAGES = [
     'Home.md',
+    'Regenerating-an-image.md',
     'Project.md',
     'Continuous-integration.md',
     'Cutting-a-release.md',
