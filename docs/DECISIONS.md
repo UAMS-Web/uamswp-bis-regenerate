@@ -93,3 +93,13 @@ Every entry heading is `## YYYY-MM-DD`, a space, and a short title. Leave exactl
 **Rejected.** Keeping the repository ruleset beside the organization ones, which duplicates every rule. Applying only the two properties, which the maintainer declined in favor of the script's full apply.
 
 **Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/16
+
+## 2026-12-02 The license moves to GPL-3.0-or-later (#46)
+
+**Decision.** The plugin is licensed `GPL-3.0-or-later`: the header, `readme.txt` and `composer.json` declare it, `LICENSE` holds the GPL-3.0 text from the plugin template, and the header carries the template's license notice block. This supersedes the license half of the 2026-12-01 entry (#1); that entry's uninstall decision stands.
+
+**Why.** The maintainer chose to match the plugin template, which declares `GPL-3.0-or-later`. WordPress.org accepts the license, and the existing "or later" wording already lets the code be used under version 3.
+
+**Rejected.** Staying on `GPL-2.0-or-later`, which leaves this plugin the one that differs from the template.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/46

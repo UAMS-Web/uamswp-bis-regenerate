@@ -1,5 +1,5 @@
 # Copyright (C) 2026 UAMS Web
-# This file is distributed under the GPL-2.0-or-later.
+# This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
 "Project-Id-Version: UAMSWP BIS Regenerate 1.0.0\n"
