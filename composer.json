@@ -47,7 +47,7 @@
         "pint": "pint",
         "test:pint": "pint --test",
         "test:phpcs": "phpcs",
-        "mutate": "pest tests/Unit/AdminUiTest.php tests/Unit/DependabotTest.php tests/Unit/EdgeCasesTest.php tests/Unit/FolderTest.php tests/Unit/HooksTest.php tests/Unit/MirrorTest.php tests/Unit/NoticeTest.php tests/Unit/ParseIdsTest.php tests/Unit/PluginFileTest.php tests/Unit/PluginHeaderTest.php tests/Unit/RegenerateTest.php tests/Unit/RepositoryFilesTest.php tests/Unit/RequestTest.php tests/Unit/TransientsTest.php tests/Unit/UninstallTest.php tests/Unit/WikiPagesTest.php --mutate --path=includes"
+        "mutate": "pest tests/Unit/AdminUiTest.php tests/Unit/DependabotTest.php tests/Unit/EdgeCasesTest.php tests/Unit/FolderTest.php tests/Unit/HooksTest.php tests/Unit/BisLinkTest.php tests/Unit/NoticeTest.php tests/Unit/ParseIdsTest.php tests/Unit/PluginFileTest.php tests/Unit/PluginHeaderTest.php tests/Unit/RegenerateTest.php tests/Unit/RepositoryFilesTest.php tests/Unit/RequestTest.php tests/Unit/TransientsTest.php tests/Unit/UninstallTest.php tests/Unit/WikiPagesTest.php --mutate --path=includes"
     },
     "scripts-descriptions": {
         "setup:integration": "Install the Integration suite's own Composer setup (PHPUnit 9.6, wp-phpunit, the polyfills).",

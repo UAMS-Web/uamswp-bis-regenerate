@@ -53,8 +53,12 @@ final class UAMSWP_BIS_Regenerate
         add_filter('bulk_actions-upload', [$this, 'add_bulk_action']);
         add_filter('handle_bulk_actions-upload', [$this, 'handle_bulk_action'], 10, 3);
 
-        // Keep the transients in step when BIS's own regenerate link or an attachment delete removes the folder.
-        add_action('admin_init', [$this, 'mirror_bis_regenerate_link']);
+        // Better Image Sizes adds its own regenerate link and button at priority 10; ours replace them.
+        add_filter('media_row_actions', [$this, 'remove_bis_row_action'], 11);
+        add_filter('attachment_fields_to_edit', [$this, 'remove_bis_field'], 11);
+
+        // A request to Better Image Sizes' old regenerate link runs ours, and an attachment delete clears its entries.
+        add_action('admin_init', [$this, 'handle_bis_link']);
         add_action('delete_attachment', [$this, 'on_delete_attachment']);
     }
 
@@ -519,7 +523,7 @@ final class UAMSWP_BIS_Regenerate
             $actions['uamswp-bis-regenerate'] = sprintf(
                 '<a href="%s">%s</a>',
                 esc_url($this->action_url($post->ID)),
-                esc_html__('Regenerate sizes + cache', 'uamswp-bis-regenerate')
+                esc_html__('Regenerate BIS Images', 'uamswp-bis-regenerate')
             );
         }
 
@@ -564,7 +568,7 @@ final class UAMSWP_BIS_Regenerate
     public function add_bulk_action(array $actions): array
     {
         if ($this->user_can()) {
-            $actions[self::ACTION] = __('Regenerate sizes + cache', 'uamswp-bis-regenerate');
+            $actions[self::ACTION] = __('Regenerate BIS Images', 'uamswp-bis-regenerate');
         }
 
         return $actions;
@@ -594,12 +598,40 @@ final class UAMSWP_BIS_Regenerate
     }
 
     /**
-     * When BIS's own "Regenerate BIS images" link runs, clears the transients too.
+     * Removes Better Image Sizes' own regenerate link from the Media Library row, so only ours shows.
      *
-     * BIS deletes only the folder, which leaves the theme serving cached URLs to
-     * files that no longer exist.
+     * Its link deletes the folder and leaves the cached entries behind, and sits beside ours doing a lesser job.
+     *
+     * @param  array<string, string>  $actions  Row actions
+     * @return array<string, string>
      */
-    public function mirror_bis_regenerate_link(): void
+    public function remove_bis_row_action(array $actions): array
+    {
+        unset($actions['bis-image-delete']);
+
+        return $actions;
+    }
+
+    /**
+     * Removes Better Image Sizes' own regenerate button from the attachment details, so only ours shows.
+     *
+     * @param  array<string, mixed>  $fields  Form fields
+     * @return array<string, mixed>
+     */
+    public function remove_bis_field(array $fields): array
+    {
+        unset($fields['regenerate_bis_images']);
+
+        return $fields;
+    }
+
+    /**
+     * Runs our regenerate for a request to Better Image Sizes' old regenerate link, then returns to where it came from.
+     *
+     * An old bookmark, or a link another plugin builds, still carries `delete-bis-image`, the IDs and a
+     * `delete_bis_image` nonce. A request without a valid nonce, or from a user who cannot regenerate, is left alone.
+     */
+    public function handle_bis_link(): void
     {
         if (! isset($_GET['delete-bis-image'], $_GET['ids'], $_GET['bis_nonce'])) {
             return;
@@ -619,8 +651,9 @@ final class UAMSWP_BIS_Regenerate
         // The is_string() check above makes the empty default unreachable.
         // @pest-mutate-ignore: EmptyStringToNotEmpty
         $raw_ids = is_string($_GET['ids']) ? sanitize_text_field(wp_unslash($_GET['ids'])) : '';
-        foreach (self::parse_ids($raw_ids) as $id) {
-            $this->delete_transients_for($id);
-        }
+        $summary = $this->regenerate_many(self::parse_ids($raw_ids));
+
+        wp_safe_redirect(self::with_notice(wp_get_referer() ?: admin_url('upload.php'), $summary));
+        exit;
     }
 }

@@ -9,7 +9,7 @@ Each of these does the same thing for the image or images it names.
 | Place | Use it for |
 | --- | --- |
 | **Tools > Better image sizes (Regenerate)** | An image you know by ID, several images at once, or clearing failed resizes site-wide. |
-| **Media Library, list view** (`/wp-admin/upload.php`) | One image: the "Regenerate sizes + cache" link in its row. Several: tick them and choose "Regenerate sizes + cache" in the bulk actions. |
+| **Media Library, list view** (`/wp-admin/upload.php`) | One image: the "Regenerate BIS Images" link in its row. Several: tick them and choose "Regenerate BIS Images" in the bulk actions. This is the only regenerate link in the row: Better Image Sizes' own is removed. |
 | **Attachment details** | The image you have open: the "Regenerate sizes + cache" button in the media modal and on the edit screen, with the image's ID beside it. |
 
 The page is in the Tools menu, directly after **Better image sizes**. Enter one attachment ID or several, separated by commas or spaces, then choose **Regenerate**. The ID is in the address of the edit screen (`post.php?post=<ID>&action=edit`) and in the attachment details.
@@ -37,4 +37,4 @@ The plugin clears the WordPress side. A page cache or a CDN can keep serving the
 
 ## Done for you
 
-The plugin also clears an image's cached entries when Better Image Sizes' own "Regenerate BIS images" link is used, and when the attachment is deleted.
+A request to Better Image Sizes' old regenerate link, such as an old bookmark, runs the same regenerate and returns with the notice. The plugin also clears an image's cached entries when the attachment is deleted.

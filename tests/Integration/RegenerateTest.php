@@ -18,6 +18,7 @@ namespace UamswpBisRegenerate\Tests\Integration;
 use FilesystemIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use RuntimeException;
 use SplFileInfo;
 use UAMSWP_BIS_Regenerate;
 use UamswpBisRegenerate\Tests\Support\IntegrationTestCase;
@@ -191,19 +192,38 @@ final class RegenerateTest extends IntegrationTestCase
         $this->assertFalse(get_transient('image_sizer_gone'));
     }
 
-    public function test_the_bis_regenerate_link_clears_the_transients_bis_leaves_behind(): void
+    public function test_the_bis_regenerate_link_runs_our_regenerate_and_returns_with_the_notice(): void
     {
         $id = $this->image();
+        $folder = $this->bis_folder($id, ['photo-300x200-c.jpg']);
         set_transient('image_sizer_linked', $this->bis_url($id, 'photo-300x200-c.jpg'), DAY_IN_SECONDS);
         wp_set_current_user($this->id(self::factory()->user->create(['role' => 'administrator'])));
 
         $_GET = ['delete-bis-image' => '', 'ids' => (string) $id, 'bis_nonce' => 'not-a-nonce'];
-        $this->plugin->mirror_bis_regenerate_link();
+        $this->plugin->handle_bis_link();
         $this->assertNotFalse(get_transient('image_sizer_linked'), 'A bad nonce changes nothing.');
+        $this->assertDirectoryExists($folder);
+
+        // wp_safe_redirect() would end the request in exit; the filter stops it first and carries the URL out.
+        add_filter('wp_redirect', static function (string $location): string {
+            if ($location !== '') {
+                throw new RuntimeException($location);
+            }
+
+            return $location;
+        });
 
         $_GET['bis_nonce'] = wp_create_nonce('delete_bis_image');
-        $this->plugin->mirror_bis_regenerate_link();
+        $location = '';
+        try {
+            $this->plugin->handle_bis_link();
+        } catch (RuntimeException $runtimeException) {
+            $location = $runtimeException->getMessage();
+        }
+
         $this->assertFalse(get_transient('image_sizer_linked'));
+        $this->assertDirectoryDoesNotExist($folder);
+        $this->assertStringContainsString(UAMSWP_BIS_Regenerate::NOTICE_ARG.'=', $location);
 
         $_GET = [];
     }
