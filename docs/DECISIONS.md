@@ -103,3 +103,13 @@ Every entry heading is `## YYYY-MM-DD`, a space, and a short title. Leave exactl
 **Rejected.** Staying on `GPL-2.0-or-later`, which leaves this plugin the one that differs from the template.
 
 **Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/46
+
+## 2026-12-02 The lookup reference and the CI and packaging text live in the wiki (#52)
+
+**Decision.** The README keeps the overview, how to use the plugin, development notes and credits. The `CI` and `Packaging` text, which the wiki already held, and the "How an image's entries are found" reference move to the wiki; the README links to each.
+
+**Why.** The `github-wiki` skill puts long-form and reference content in the wiki and says two copies drift. The maintainer chose to move the lookup reference as well.
+
+**Rejected.** Keeping the lookup section in the README, which is searchable by a web search while a wiki of this size is not indexed by search engines; the move accepts that cost. Also rejected: GitHub Pages, which would index the pages but adds a site for three short sections.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/52

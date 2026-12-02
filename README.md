@@ -14,11 +14,7 @@ It also clears an image's cached entries when Better Image Sizes' own "Regenerat
 
 Users with `manage_options` or `regenerate_images` can run it, the same rule Better Image Sizes uses. It works on the current site of a multisite network.
 
-### How an image's entries are found
-
-The transient key is an md5 of the ID and dimensions, so the ID cannot be read from it. The plugin matches `_transient_image_sizer_%` rows in `wp_options` whose cached URL contains `/bis-images/{ID}/`, and removes each with `delete_transient()`, which also clears the timeout row and any object cache. A failed resize caches an empty URL, which cannot be tied to an ID; the Tools page checkbox clears those site-wide.
-
-A page cache or CDN can keep serving old image URLs until it is purged.
+How the plugin finds an image's cached entries, and why a page cache or CDN can keep serving old URLs, is on the wiki: [How an image's entries are found](https://github.com/UAMS-Web/uamswp-bis-regenerate/wiki/How-an-images-entries-are-found).
 
 ## Development
 
@@ -50,13 +46,9 @@ WP_MULTISITE=1 composer test:integration
 
 Anywhere else, point `WP_TESTS_ABSPATH` at a core copy. `WP_TESTS_DB_NAME`, `WP_TESTS_DB_USER`, `WP_TESTS_DB_PASSWORD` and `WP_TESTS_DB_HOST` override the defaults in `tests/Integration/wp-tests-config.php`. The bootstrap refuses to run when the test database is the one the surrounding install uses.
 
-## CI
+## CI and packaging
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: Composer validate, Pint, Rector, PHPStan, phpcs, a PHP 8.2 floor lint of the shipped files, the download-archive check, the Unit suite, and the Integration suite against MySQL 8.0 on WordPress 7.1, single site and multisite. The `CI` job needs all of them and is the one check a ruleset should require.
-
-## Packaging
-
-`.gitattributes` is a keep-list: a GitHub download (which WP Pusher installs) holds only `uamswp-bis-regenerate.php` and `includes/`. A new runtime folder needs its `-export-ignore` line in the same change; `node scripts/check-download-archive.mjs` fails otherwise.
+The checks that run on every pull request are on the wiki under [Continuous integration](https://github.com/UAMS-Web/uamswp-bis-regenerate/wiki/Continuous-integration). The download keep-list and the release ZIP are under [Cutting a release](https://github.com/UAMS-Web/uamswp-bis-regenerate/wiki/Cutting-a-release).
 
 ## Credits
 

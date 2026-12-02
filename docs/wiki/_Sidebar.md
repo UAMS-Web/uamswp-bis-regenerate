@@ -11,6 +11,7 @@
 **Reference**
 
 - [Continuous integration](Continuous-integration.md)
+- [How an image's entries are found](How-an-images-entries-are-found.md)
 - [README](https://github.com/UAMS-Web/uamswp-bis-regenerate#readme)
 
 **Project**
