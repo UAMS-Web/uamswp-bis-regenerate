@@ -43,3 +43,9 @@ parameters:
             message: '#of internal class Pest\\#'
             path: tests
             reportUnmatched: false
+        # The PHP floor guard in the main file: PHPStan analyzes at the floor, so
+        # the guard is always false to the analyzer, but it exists for a site
+        # downgraded underneath an already-active plugin.
+        -
+            identifier: if.alwaysFalse
+            path: uamswp-bis-regenerate.php

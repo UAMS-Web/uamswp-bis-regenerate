@@ -20,6 +20,24 @@ declare(strict_types=1);
 
 defined('ABSPATH') || exit;
 
+/*
+ * The floor guard. `Requires PHP` in the header stops an install on an older
+ * PHP, but not a site that is downgraded underneath an active plugin, where the
+ * alternative to this notice is a fatal error.
+ */
+if (version_compare(PHP_VERSION, '8.2', '<')) {
+    add_action('admin_notices', static function (): void {
+        echo '<div class="notice notice-error"><p>'
+            .esc_html__('UAMSWP BIS Regenerate requires PHP 8.2 or newer and has not loaded.', 'uamswp-bis-regenerate')
+            .'</p></div>';
+    });
+
+    return;
+}
+
+// The header's Version is the only place the release number is written.
+define('UAMSWP_BIS_REGENERATE_VERSION', get_file_data(__FILE__, ['Version' => 'Version'])['Version']);
+
 require_once __DIR__.'/includes/class-uamswp-bis-regenerate.php';
 
 add_action('plugins_loaded', [UAMSWP_BIS_Regenerate::class, 'init']);
