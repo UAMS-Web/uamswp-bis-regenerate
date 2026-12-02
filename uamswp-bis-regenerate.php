@@ -8,7 +8,8 @@
  * Requires at least: 6.8
  * Requires PHP: 8.2
  * Requires Plugins: better-image-sizes
- * Author: UAMS Web
+ * Author: UAMS Web Services
+ * Author URI: https://communications.uams.edu/web/
  * License: GPL-2.0-or-later
  * Text Domain: uamswp-bis-regenerate
  */
