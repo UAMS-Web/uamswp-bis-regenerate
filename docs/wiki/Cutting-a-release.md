@@ -3,8 +3,9 @@ The plugin publishes a GitHub release for each version, and the release carries 
 ## Steps
 
 1. Raise `Version` in the plugin header, and `Stable tag` and the changelog in `readme.txt`. `tests/Unit/PluginHeaderTest.php` fails when the header, `readme.txt` and `composer.json` disagree.
-2. Merge to `main`, then publish a GitHub release whose tag is the version (`v1.2.3`).
-3. `release.yml` runs the download-archive check, builds `uamswp-bis-regenerate-1.2.3.zip` from the tag with the download keep-list, reads the finished ZIP back to check that it holds only what the plugin runs, and attaches it to the release.
+2. Set the last line of `docs/wiki/_Footer.md` to `Written against v1.2.3.`, in the same pull request as step 1 or an earlier one. The footer must be on `main` before the tag, because a wiki published from `main` otherwise names the previous release.
+3. Merge to `main`, then publish a GitHub release whose tag is the version (`v1.2.3`).
+4. `release.yml` runs the download-archive check, builds `uamswp-bis-regenerate-1.2.3.zip` from the tag with the download keep-list, reads the finished ZIP back to check that it holds only what the plugin runs, and attaches it to the release.
 
 To build the ZIP locally, run `node scripts/build-zip.mjs --version 1.2.3`. It lands in `build/`, which is ignored. The version names the file and nothing else: no file inside the ZIP is edited.
 
