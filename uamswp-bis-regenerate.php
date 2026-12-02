@@ -4,7 +4,7 @@
  * Plugin Name: UAMSWP BIS Regenerate
  * Plugin URI: https://github.com/UAMS-Web/uamswp-bis-regenerate
  * Description: Clears the Better Image Sizes files and the uams-2020 theme's cached image_sizer transients for an image, so the image goes back into the resize queue.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.8
  * Requires PHP: 8.2
  * Requires Plugins: better-image-sizes
