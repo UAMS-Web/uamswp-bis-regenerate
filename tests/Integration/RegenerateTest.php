@@ -56,6 +56,14 @@ final class RegenerateTest extends IntegrationTestCase
         $this->assertTrue(has_action('admin_post_'.UAMSWP_BIS_Regenerate::ACTION));
     }
 
+    public function test_the_version_constant_equals_the_header_version(): void
+    {
+        $header = get_file_data(dirname(__DIR__, 2).'/uamswp-bis-regenerate.php', ['Version' => 'Version'])['Version'];
+
+        $this->assertMatchesRegularExpression('/^\d+\.\d+\.\d+$/', $header);
+        $this->assertSame($header, UAMSWP_BIS_REGENERATE_VERSION);
+    }
+
     public function test_the_hooks_belong_to_the_instance_init_made_and_can_be_removed(): void
     {
         global $wp_filter;
