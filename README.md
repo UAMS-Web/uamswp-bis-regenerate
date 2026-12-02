@@ -14,6 +14,8 @@ It also clears an image's cached entries when Better Image Sizes' own "Regenerat
 
 Users with `manage_options` or `regenerate_images` can run it, the same rule Better Image Sizes uses. It works on the current site of a multisite network.
 
+A walkthrough, with what each result notice means and what to do when the old image still shows, is on the wiki: [Regenerating an image](https://github.com/UAMS-Web/uamswp-bis-regenerate/wiki/Regenerating-an-image).
+
 How the plugin finds an image's cached entries, and why a page cache or CDN can keep serving old URLs, is on the wiki: [How an image's entries are found](https://github.com/UAMS-Web/uamswp-bis-regenerate/wiki/How-an-images-entries-are-found).
 
 ## Development

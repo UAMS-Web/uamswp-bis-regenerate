@@ -4,6 +4,7 @@ This wiki holds the long-form documentation: the development and CI reference, h
 
 ## Guides
 
+- [Regenerating an image](Regenerating-an-image.md): where to run it, what the notice says, and what to do when the old image still shows.
 - [Cutting a release](Cutting-a-release.md): raise the version, publish a release, and get the upload ZIP.
 
 ## Troubleshooting
