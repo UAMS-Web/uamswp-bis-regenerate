@@ -11,6 +11,8 @@
  * Author: UAMS Web Services
  * Author URI: https://communications.uams.edu/web/
  * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+ * Update URI: false
  * Text Domain: uamswp-bis-regenerate
  */
 
