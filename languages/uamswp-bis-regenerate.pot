@@ -40,6 +40,10 @@ msgstr ""
 msgid "Regenerate BIS image"
 msgstr ""
 
+#: includes/class-uamswp-bis-regenerate.php:306
+msgid "Better image sizes (Regenerate)"
+msgstr ""
+
 #: includes/class-uamswp-bis-regenerate.php:300
 msgid "Deletes the Better Image Sizes files and the cached image_sizer entries for an image. The image is queued again the next time a page that uses it is viewed."
 msgstr ""

@@ -14,7 +14,7 @@ Clears the Better Image Sizes files and the uams-2020 theme's cached image_sizer
 
 Better Image Sizes writes resized copies to `uploads/[sites/N/]bis-images/{ID}/`, and the `uams-2020` theme's `image_sizer()` caches each resized URL in a transient and queues missing sizes for a cron job. Clearing the folder alone leaves the theme serving cached URLs to files that no longer exist. This plugin deletes both, so the image is resized again the next time a page that uses it is viewed.
 
-* **Tools > Regenerate BIS image:** enter one attachment ID or several, separated by commas or spaces.
+* **Tools > Better image sizes (Regenerate):** listed directly after Better image sizes. Enter one attachment ID or several, separated by commas or spaces.
 * **Media Library, list view:** the "Regenerate sizes + cache" row link and bulk action.
 * **Attachment details:** a "Regenerate sizes + cache" button.
 
@@ -26,6 +26,9 @@ Users with `manage_options` or `regenerate_images` can run it. It requires the B
 2. Deploy the plugin folder to `/wp-content/plugins/` and activate it on the Plugins screen.
 
 == Changelog ==
+
+= Unreleased =
+* Changed: the Tools page is now named "Better image sizes (Regenerate)" and is listed directly after "Better image sizes" in the Tools menu. Its address, `tools.php?page=uamswp-bis-regenerate`, is unchanged.
 
 = 1.1.0 =
 * New: on a PHP older than 8.2, the plugin shows an admin notice and does not load, instead of stopping with a fatal error.

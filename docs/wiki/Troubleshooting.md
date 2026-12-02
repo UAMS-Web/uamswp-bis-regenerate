@@ -17,7 +17,7 @@ The notice says the image was regenerated, and a page still shows the old image,
 
 **Cause:** one of three. A page cache or CDN keeps serving the old image URL until it is purged. The image is not resized again until a page that uses it is viewed, so it stays missing until then. Or a resize failed earlier and the theme cached an empty result, which cannot be tied to an attachment ID, so the per-image clear leaves it in place.
 
-**Fix:** purge the page cache or CDN, then view a page that uses the image. For a blank image, tick **Also clear every cached empty result on this site** on **Tools > Regenerate BIS image** and run it again.
+**Fix:** purge the page cache or CDN, then view a page that uses the image. For a blank image, tick **Also clear every cached empty result on this site** on **Tools > Better image sizes (Regenerate)** and run it again.
 
 ## Skipped: not an image attachment on this site
 

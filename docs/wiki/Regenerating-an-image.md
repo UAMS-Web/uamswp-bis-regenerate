@@ -8,11 +8,11 @@ Each of these does the same thing for the image or images it names.
 
 | Place | Use it for |
 | --- | --- |
-| **Tools > Regenerate BIS image** | An image you know by ID, several images at once, or clearing failed resizes site-wide. |
+| **Tools > Better image sizes (Regenerate)** | An image you know by ID, several images at once, or clearing failed resizes site-wide. |
 | **Media Library, list view** (`/wp-admin/upload.php`) | One image: the "Regenerate sizes + cache" link in its row. Several: tick them and choose "Regenerate sizes + cache" in the bulk actions. |
 | **Attachment details** | The image you have open: the "Regenerate sizes + cache" button in the media modal and on the edit screen, with the image's ID beside it. |
 
-On the Tools page, enter one attachment ID or several, separated by commas or spaces, then choose **Regenerate**. The ID is in the address of the edit screen (`post.php?post=<ID>&action=edit`) and in the attachment details.
+The page is in the Tools menu, directly after **Better image sizes**. Enter one attachment ID or several, separated by commas or spaces, then choose **Regenerate**. The ID is in the address of the edit screen (`post.php?post=<ID>&action=edit`) and in the attachment details.
 
 ## Failed resizes
 
