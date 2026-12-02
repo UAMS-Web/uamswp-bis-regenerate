@@ -123,7 +123,7 @@ function bis_tools_submenu(array $submenu): void
     $GLOBALS['submenu'] = ['tools.php' => $submenu];
 }
 
-it('places the page directly after the Better Image Sizes entry in the Tools submenu', function (array $submenu, int|null $position): void {
+it('places the page directly after the Better Image Sizes entry in the Tools submenu', function (array $submenu, ?int $position): void {
     when('current_user_can')->justReturn(true);
     bis_tools_submenu($submenu);
     Functions\expect('add_management_page')->once()->with(Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any(), Mockery::any(), $position);
