@@ -38,7 +38,7 @@ it('adds the row link to an image for a user who can regenerate', function (): v
     expect($actions)->toHaveKeys(['edit', 'uamswp-bis-regenerate'])
         ->and($actions['uamswp-bis-regenerate'])->toContain('ids=42')
         ->and($actions['uamswp-bis-regenerate'])->toContain('_wpnonce=nonce-for-uamswp_bis_regenerate')
-        ->and($actions['uamswp-bis-regenerate'])->toContain('Regenerate sizes + cache');
+        ->and($actions['uamswp-bis-regenerate'])->toContain('Regenerate BIS Images');
 });
 
 it('accepts the regenerate_images capability as well as manage_options', function (): void {
@@ -85,7 +85,7 @@ it('offers the bulk action only to a user who can regenerate', /** @param array<
 
     expect((new UAMSWP_BIS_Regenerate)->add_bulk_action(['delete' => 'Delete']))->toBe($expected);
 })->with([
-    'allowed' => [true, ['delete' => 'Delete', 'uamswp_bis_regenerate' => 'Regenerate sizes + cache']],
+    'allowed' => [true, ['delete' => 'Delete', 'uamswp_bis_regenerate' => 'Regenerate BIS Images']],
     'not allowed' => [false, ['delete' => 'Delete']],
 ]);
 
@@ -160,4 +160,25 @@ it('skips a submenu item that is not a list', function (): void {
 
 afterEach(function (): void {
     unset($GLOBALS['submenu']);
+});
+
+it('removes only the Better Image Sizes row link and keeps every other row action', function (): void {
+    $actions = ['edit' => '<a>Edit</a>', 'bis-image-delete' => '<a>Regenerate BIS images</a>', 'uamswp-bis-regenerate' => '<a>Ours</a>'];
+
+    expect((new UAMSWP_BIS_Regenerate)->remove_bis_row_action($actions))
+        ->toBe(['edit' => '<a>Edit</a>', 'uamswp-bis-regenerate' => '<a>Ours</a>']);
+});
+
+it('removes only the Better Image Sizes attachment field and keeps every other field', function (): void {
+    $fields = ['alt' => ['label' => 'Alt'], 'regenerate_bis_images' => ['label' => 'Better image sizes'], 'uamswp_bis_regenerate' => ['label' => 'Image sizer']];
+
+    expect((new UAMSWP_BIS_Regenerate)->remove_bis_field($fields))
+        ->toBe(['alt' => ['label' => 'Alt'], 'uamswp_bis_regenerate' => ['label' => 'Image sizer']]);
+});
+
+it('leaves the row actions and fields alone when Better Image Sizes added none', function (): void {
+    $plugin = new UAMSWP_BIS_Regenerate;
+
+    expect($plugin->remove_bis_row_action(['edit' => 'x']))->toBe(['edit' => 'x'])
+        ->and($plugin->remove_bis_field(['alt' => 'x']))->toBe(['alt' => 'x']);
 });

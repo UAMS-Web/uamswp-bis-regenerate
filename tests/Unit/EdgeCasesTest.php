@@ -32,14 +32,28 @@ it('init() registers the hooks', function (): void {
     UAMSWP_BIS_Regenerate::init();
 });
 
-it('registers each media filter with its priority and argument count', function (string $hook, int $args): void {
-    Filters\expectAdded($hook)->once()->with(Mockery::type('array'), 10, $args);
+it('registers the bulk action handler with its priority and argument count', function (): void {
+    Filters\expectAdded('handle_bulk_actions-upload')->once()->with(Mockery::type('array'), 10, 3);
 
     (new UAMSWP_BIS_Regenerate)->register_hooks();
+});
+
+it('registers our media filter with two arguments and the removal of theirs with one', function (string $hook): void {
+    Filters\expectAdded($hook)->once()->with(Mockery::type('array'), 10, 2);
+    Filters\expectAdded($hook)->once()->with(Mockery::type('array'), 11, 1);
+
+    (new UAMSWP_BIS_Regenerate)->register_hooks();
+})->with(['media_row_actions', 'attachment_fields_to_edit']);
+
+it('registers our row action and field with two arguments at priority 10 and the removal of theirs at 11', function (string $hook, string $ours, string $removal): void {
+    $plugin = new UAMSWP_BIS_Regenerate;
+    $plugin->register_hooks();
+
+    expect(has_filter($hook, [$plugin, $ours]))->toBe(10)
+        ->and(has_filter($hook, [$plugin, $removal]))->toBe(11);
 })->with([
-    ['media_row_actions', 2],
-    ['attachment_fields_to_edit', 2],
-    ['handle_bulk_actions-upload', 3],
+    ['media_row_actions', 'add_row_action', 'remove_bis_row_action'],
+    ['attachment_fields_to_edit', 'add_attachment_field', 'remove_bis_field'],
 ]);
 
 it('refuses to run without a $wpdb, or with something else in its place', function (mixed $value): void {
@@ -145,17 +159,6 @@ it('escapes the translated notice lines and joins them with a line break', funct
     (new UAMSWP_BIS_Regenerate)->render_notice();
 
     expect((string) ob_get_clean())->toBe('<div class="notice notice-success is-dismissible"><p>KSES</p></div>');
-});
-
-it('does nothing when BIS passes an empty nonce', function (): void {
-    $_GET = ['delete-bis-image' => '', 'ids' => '12', 'bis_nonce' => ''];
-    when('current_user_can')->justReturn(true);
-    when('sanitize_text_field')->returnArg();
-    when('wp_unslash')->returnArg();
-
-    Functions\expect('wp_verify_nonce')->never();
-
-    (new UAMSWP_BIS_Regenerate)->mirror_bis_regenerate_link();
 });
 
 it('clears the transients of an attachment as WordPress deletes it', function (): void {

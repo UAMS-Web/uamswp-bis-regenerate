@@ -7,10 +7,10 @@ Better Image Sizes writes resized copies to `uploads/[sites/N/]bis-images/{ID}/`
 ## Use
 
 - **Tools > Better image sizes (Regenerate):** listed directly after Better image sizes. Enter one attachment ID or several, separated by commas or spaces. A checkbox also clears every cached empty result on the site (resizes that failed and are being served blank).
-- **Media Library, list view:** the "Regenerate sizes + cache" row link, and the same bulk action.
+- **Media Library, list view:** the "Regenerate BIS Images" row link, and the same bulk action. Better Image Sizes' own regenerate link is no longer shown there or in the attachment details.
 - **Attachment details** (media modal and edit screen): a "Regenerate sizes + cache" button, with the image's ID.
 
-It also clears an image's cached entries when Better Image Sizes' own "Regenerate BIS images" link is used, and when the attachment is deleted.
+A request to Better Image Sizes' old regenerate link (an old bookmark, or a link another plugin builds) runs the same regenerate and returns with the result notice. An attachment's cached entries are also cleared when it is deleted.
 
 Users with `manage_options` or `regenerate_images` can run it, the same rule Better Image Sizes uses. It works on the current site of a multisite network.
 

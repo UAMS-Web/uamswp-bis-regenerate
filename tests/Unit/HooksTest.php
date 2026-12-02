@@ -20,7 +20,7 @@ it('registers every action on its own instance', function (string $hook, string 
     ['admin_menu', 'add_tools_page'],
     ['admin_post_uamswp_bis_regenerate', 'handle_request'],
     ['admin_notices', 'render_notice'],
-    ['admin_init', 'mirror_bis_regenerate_link'],
+    ['admin_init', 'handle_bis_link'],
     ['delete_attachment', 'on_delete_attachment'],
 ]);
 
@@ -39,6 +39,8 @@ it('registers every filter on its own instance', function (string $hook, string 
 })->with([
     ['media_row_actions', 'add_row_action'],
     ['attachment_fields_to_edit', 'add_attachment_field'],
+    ['media_row_actions', 'remove_bis_row_action'],
+    ['attachment_fields_to_edit', 'remove_bis_field'],
     ['bulk_actions-upload', 'add_bulk_action'],
     ['handle_bulk_actions-upload', 'handle_bulk_action'],
 ]);
