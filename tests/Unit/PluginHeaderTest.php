@@ -6,7 +6,7 @@
  * fails here instead of reaching a release.
  *
  * Written after the template's tests/Unit/PluginHeaderTest.php, trimmed to the fields this
- * plugin declares (it has no Author URI and no version constant) and extended to compare the
+ * plugin declares (it has no version constant) and extended to compare the
  * header with composer.json and readme.txt.
  *
  * @see uamswp-bis-regenerate.php
@@ -81,11 +81,14 @@ it('names the repository in the Plugin URI header', function (): void {
     expect($uri)->toBe('https://github.com/UAMS-Web/uamswp-bis-regenerate');
 });
 
-it('declares the author, license and text domain', function (): void {
+it('declares the author, license, update URI and text domain', function (): void {
     $source = plugin_header_test_main_source();
 
-    expect(plugin_header_test_field($source, 'Author'))->toBe('UAMS Web')
+    expect(plugin_header_test_field($source, 'Author'))->toBe('UAMS Web Services')
+        ->and(plugin_header_test_field($source, 'Author URI'))->toBe('https://communications.uams.edu/web/')
         ->and(plugin_header_test_field($source, 'License'))->toBe('GPL-2.0-or-later')
+        ->and(plugin_header_test_field($source, 'License URI'))->toBe('https://www.gnu.org/licenses/old-licenses/gpl-2.0.html')
+        ->and(plugin_header_test_field($source, 'Update URI'))->toBe('false')
         ->and(plugin_header_test_field($source, 'Text Domain'))->toBe('uamswp-bis-regenerate');
 });
 

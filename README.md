@@ -57,3 +57,12 @@ Anywhere else, point `WP_TESTS_ABSPATH` at a core copy. `WP_TESTS_DB_NAME`, `WP_
 ## Packaging
 
 `.gitattributes` is a keep-list: a GitHub download (which WP Pusher installs) holds only `uamswp-bis-regenerate.php` and `includes/`. A new runtime folder needs its `-export-ignore` line in the same change; `node scripts/check-download-archive.mjs` fails otherwise.
+
+## Credits
+
+Developed and maintained by UAMS Web Services.
+
+Developers:
+
+- Josh Daugherty
+- Todd McKee
