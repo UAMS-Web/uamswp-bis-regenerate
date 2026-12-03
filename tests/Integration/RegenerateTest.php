@@ -182,6 +182,23 @@ final class RegenerateTest extends IntegrationTestCase
         $this->assertSame('', get_option('_transient_someone_else_empty'));
     }
 
+    public function test_replacing_a_file_with_enable_media_replace_regenerates_the_image(): void
+    {
+        $id = $this->image();
+        $other = $id + 1000;
+        $folder = $this->bis_folder($id, ['photo-300x200-c.jpg']);
+
+        set_transient('image_sizer_replaced', $this->bis_url($id, 'photo-300x200-c.jpg'), DAY_IN_SECONDS);
+        set_transient('image_sizer_untouched', $this->bis_url($other, 'other-300x200-c.jpg'), DAY_IN_SECONDS);
+
+        // The action Enable Media Replace fires after "Upload a new file" and "Remove background".
+        do_action('enable-media-replace-upload-done', 'https://example.org/new.jpg', 'https://example.org/old.jpg', $id);
+
+        $this->assertFalse(get_transient('image_sizer_replaced'));
+        $this->assertNotFalse(get_transient('image_sizer_untouched'));
+        $this->assertDirectoryDoesNotExist($folder);
+    }
+
     public function test_deleting_the_attachment_clears_its_transients(): void
     {
         $id = $this->image();

@@ -38,4 +38,6 @@ The plugin clears the WordPress side. A page cache or a CDN can keep serving the
 
 ## Done for you
 
+When Enable Media Replace replaces an image, through "Upload a new file" or "Remove background", from the Replace Media panel on the Edit Media screen or from the asset's row in the Media Library, the image is regenerated as soon as the replacement finishes, with no further click. Without that plugin nothing changes.
+
 A request to Better Image Sizes' old regenerate link, such as an old bookmark, runs the same regenerate and returns with the notice. The plugin also clears an image's cached entries when the attachment is deleted.
