@@ -11,6 +11,8 @@ Better Image Sizes writes resized copies to `uploads/[sites/N/]bis-images/{ID}/`
 - **Edit Media screen:** a "Regenerate BIS Images" button in the Publish box, directly after "Regenerate Thumbnails" when that plugin is active.
 - **Media modal:** the same button, below the image's fields.
 
+When Enable Media Replace replaces an image, through "Upload a new file" or "Remove background", from the Replace Media panel on the Edit Media screen or from the asset's row in the Media Library, the image is regenerated as soon as the replacement finishes, with no further click. Without that plugin nothing changes.
+
 A request to Better Image Sizes' old regenerate link (an old bookmark, or a link another plugin builds) runs the same regenerate and returns with the result notice. An attachment's cached entries are also cleared when it is deleted.
 
 Users with `manage_options` or `regenerate_images` can run it, the same rule Better Image Sizes uses. It works on the current site of a multisite network.

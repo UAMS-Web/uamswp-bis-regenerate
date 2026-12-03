@@ -62,6 +62,10 @@ final class UAMSWP_BIS_Regenerate
         // A request to Better Image Sizes' old regenerate link runs ours, and an attachment delete clears its entries.
         add_action('admin_init', [$this, 'handle_bis_link']);
         add_action('delete_attachment', [$this, 'on_delete_attachment']);
+
+        // Enable Media Replace fires this after "Upload a new file" and "Remove background", from the asset page and the list row.
+        // Nothing fires it when that plugin is inactive, so the hook then does nothing.
+        add_action('enable-media-replace-upload-done', [$this, 'on_replace'], 10, 3);
     }
 
     /**
@@ -77,6 +81,22 @@ final class UAMSWP_BIS_Regenerate
         }
 
         return $wpdb;
+    }
+
+    /**
+     * Regenerates an attachment as Enable Media Replace finishes replacing its file.
+     *
+     * The action fires after "Upload a new file" and "Remove background" alike, from the asset page and from
+     * the list row. Like the delete hook, this only clears cache and takes no capability check: that plugin
+     * has already checked who may replace the file.
+     *
+     * @param  string  $target_url  URL of the new file
+     * @param  string  $source_url  URL of the replaced file
+     * @param  int  $post_id  Attachment ID
+     */
+    public function on_replace(string $target_url, string $source_url, int $post_id): void
+    {
+        $this->regenerate($post_id);
     }
 
     /**

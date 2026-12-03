@@ -11,6 +11,8 @@
 
 declare(strict_types=1);
 
+use function Brain\Monkey\Actions\expectAdded;
+
 it('registers every action on its own instance', function (string $hook, string $method): void {
     $plugin = new UAMSWP_BIS_Regenerate;
     $plugin->register_hooks();
@@ -22,7 +24,14 @@ it('registers every action on its own instance', function (string $hook, string 
     ['admin_notices', 'render_notice'],
     ['admin_init', 'handle_bis_link'],
     ['delete_attachment', 'on_delete_attachment'],
+    ['enable-media-replace-upload-done', 'on_replace'],
 ]);
+
+it('takes all three arguments Enable Media Replace passes after a replace', function (): void {
+    expectAdded('enable-media-replace-upload-done')->once()->with(Mockery::type('array'), 10, 3);
+
+    (new UAMSWP_BIS_Regenerate)->register_hooks();
+});
 
 it('adds the Tools page late, after Better Image Sizes adds its entry', function (): void {
     $plugin = new UAMSWP_BIS_Regenerate;

@@ -76,3 +76,35 @@ it('regenerates the numeric IDs a bulk action passes and returns the redirect wi
     expect((new UAMSWP_BIS_Regenerate)->handle_bulk_action('https://example.org/back', 'uamswp_bis_regenerate', ['5', 6, 'x', 0, null]))
         ->toBe('https://example.org/back?bis_regenerated=x');
 });
+
+it('regenerates the attachment when Enable Media Replace reports a replaced file', function (): void {
+    when('get_post_type')->justReturn('attachment');
+    when('wp_attachment_is_image')->justReturn(true);
+
+    $deleted = [];
+    when('delete_transient')->alias(function (string $name) use (&$deleted): bool {
+        $deleted[] = $name;
+
+        return true;
+    });
+
+    (new UAMSWP_BIS_Regenerate)->on_replace('https://example.org/new.jpg', 'https://example.org/old.jpg', 12);
+
+    expect($deleted)->toBe(['image_sizer_a', 'image_sizer_b']);
+});
+
+it('ignores a replaced file that is not an image', function (): void {
+    when('get_post_type')->justReturn('attachment');
+    when('wp_attachment_is_image')->justReturn(false);
+
+    $deleted = [];
+    when('delete_transient')->alias(function (string $name) use (&$deleted): bool {
+        $deleted[] = $name;
+
+        return true;
+    });
+
+    (new UAMSWP_BIS_Regenerate)->on_replace('https://example.org/new.pdf', 'https://example.org/old.pdf', 12);
+
+    expect($deleted)->toBe([]);
+});

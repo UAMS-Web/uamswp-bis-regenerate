@@ -18,6 +18,7 @@ Better Image Sizes writes resized copies to `uploads/[sites/N/]bis-images/{ID}/`
 * **Media Library, list view:** the "Regenerate BIS Images" row link and bulk action. Better Image Sizes' own regenerate link is no longer shown in the Media Library or the attachment details.
 * **Edit Media screen:** a "Regenerate BIS Images" button in the Publish box, after "Regenerate Thumbnails" when that plugin is active.
 * **Media modal:** the same button, below the image's fields.
+* **After Replace Media:** an image replaced with Enable Media Replace ("Upload a new file" or "Remove background") is regenerated automatically.
 
 Users with `manage_options` or `regenerate_images` can run it. It requires the Better Image Sizes plugin.
 
@@ -29,6 +30,7 @@ Users with `manage_options` or `regenerate_images` can run it. It requires the B
 == Changelog ==
 
 = Unreleased =
+* New: an image is regenerated automatically when Enable Media Replace replaces it, through "Upload a new file" or "Remove background", from the Edit Media screen or the Media Library row. Nothing changes when that plugin is inactive.
 * Changed: the result notice names each regenerated image by file name and ID, for example "photo.jpg (ID 12)".
 * New: a "Regenerate BIS Images" button in the Publish box of the Edit Media screen, after "Regenerate Thumbnails". The media modal keeps the button without a label or the image ID.
 * Changed: Better Image Sizes' own regenerate link is removed from the Media Library and the attachment details, so each image shows one. A request to its old link regenerates the image through this plugin and returns with the result notice.
