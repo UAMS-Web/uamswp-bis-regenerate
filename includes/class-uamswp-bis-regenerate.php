@@ -49,7 +49,9 @@ final class UAMSWP_BIS_Regenerate
         add_action('admin_post_'.self::ACTION, [$this, 'handle_request']);
         add_action('admin_notices', [$this, 'render_notice']);
         add_filter('media_row_actions', [$this, 'add_row_action'], 10, 2);
-        add_filter('attachment_fields_to_edit', [$this, 'add_attachment_field'], 10, 2);
+        // Regenerate Thumbnails adds its button to the Publish box and the media modal at priority 99; ours follows it.
+        add_action('attachment_submitbox_misc_actions', [$this, 'add_submit_box_button'], 100);
+        add_filter('attachment_fields_to_edit', [$this, 'add_attachment_field'], 100, 2);
         add_filter('bulk_actions-upload', [$this, 'add_bulk_action']);
         add_filter('handle_bulk_actions-upload', [$this, 'handle_bulk_action'], 10, 3);
 
@@ -531,7 +533,38 @@ final class UAMSWP_BIS_Regenerate
     }
 
     /**
-     * Adds a button to the attachment details (media modal and edit screen).
+     * The regenerate button for one attachment, in the markup Regenerate Thumbnails uses for its own.
+     *
+     * @param  WP_Post  $post  Attachment
+     */
+    private function button(WP_Post $post): string
+    {
+        return sprintf(
+            '<a href="%s" class="button-secondary button-large" title="%s">%s</a>',
+            esc_url($this->action_url($post->ID)),
+            esc_attr__('Clears the generated sizes and cached entries for this image, so it is resized on the next page view', 'uamswp-bis-regenerate'),
+            esc_html__('Regenerate BIS Images', 'uamswp-bis-regenerate')
+        );
+    }
+
+    /**
+     * Adds the button to the Publish box of the Edit Media screen, after the Regenerate Thumbnails button.
+     *
+     * @param  WP_Post  $post  Attachment
+     */
+    public function add_submit_box_button(WP_Post $post): void
+    {
+        if ($this->user_can() && wp_attachment_is_image($post)) {
+            // button() escapes the URL, the title and the label itself.
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            printf('<div class="misc-pub-section misc-pub-uamswp-bis-regenerate">%s</div>', $this->button($post));
+        }
+    }
+
+    /**
+     * Adds the button to the media modal's fields, after the Regenerate Thumbnails button.
+     *
+     * The Edit Media screen has the Publish box button instead, so the field does not show there.
      *
      * @param  array<string, mixed>  $fields  Form fields
      * @param  WP_Post  $post  Attachment
@@ -541,18 +574,11 @@ final class UAMSWP_BIS_Regenerate
     {
         if ($this->user_can() && wp_attachment_is_image($post)) {
             $fields['uamswp_bis_regenerate'] = [
-                'label' => __('Image sizer', 'uamswp-bis-regenerate'),
+                'label' => '',
                 'input' => 'html',
-                'html' => sprintf(
-                    '<a class="button button-small" href="%s">%s</a><p class="description">%s</p>',
-                    esc_url($this->action_url($post->ID)),
-                    esc_html__('Regenerate sizes + cache', 'uamswp-bis-regenerate'),
-                    esc_html(sprintf(
-                        /* translators: %d: attachment ID */
-                        __('ID %d. Deletes generated files and cached entries.', 'uamswp-bis-regenerate'),
-                        $post->ID
-                    ))
-                ),
+                'html' => $this->button($post),
+                'show_in_modal' => true,
+                'show_in_edit' => false,
             ];
         }
 

@@ -94,23 +94,12 @@ msgstr ""
 msgid "No attachment IDs were given."
 msgstr ""
 
-#: includes/class-uamswp-bis-regenerate.php:480
-#: includes/class-uamswp-bis-regenerate.php:503
-#: includes/class-uamswp-bis-regenerate.php:525
-msgid "Regenerate sizes + cache"
+#: includes/class-uamswp-bis-regenerate.php:545
+msgid "Clears the generated sizes and cached entries for this image, so it is resized on the next page view"
 msgstr ""
 
-#: includes/class-uamswp-bis-regenerate.php:526
-#: includes/class-uamswp-bis-regenerate.php:571
+#: includes/class-uamswp-bis-regenerate.php:528
+#: includes/class-uamswp-bis-regenerate.php:546
+#: includes/class-uamswp-bis-regenerate.php:597
 msgid "Regenerate BIS Images"
-msgstr ""
-
-#: includes/class-uamswp-bis-regenerate.php:498
-msgid "Image sizer"
-msgstr ""
-
-#. translators: %d: attachment ID
-#: includes/class-uamswp-bis-regenerate.php:506
-#, php-format
-msgid "ID %d. Deletes generated files and cached entries."
 msgstr ""

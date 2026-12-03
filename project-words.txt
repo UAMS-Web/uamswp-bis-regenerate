@@ -35,6 +35,7 @@ shivammathur
 sprintf
 Statamic
 strtolower
+submitbox
 UAMS
 uamswp
 unslash

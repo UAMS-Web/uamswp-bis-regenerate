@@ -10,7 +10,8 @@ Each of these does the same thing for the image or images it names.
 | --- | --- |
 | **Tools > Better image sizes (Regenerate)** | An image you know by ID, several images at once, or clearing failed resizes site-wide. |
 | **Media Library, list view** (`/wp-admin/upload.php`) | One image: the "Regenerate BIS Images" link in its row. Several: tick them and choose "Regenerate BIS Images" in the bulk actions. This is the only regenerate link in the row: Better Image Sizes' own is removed. |
-| **Attachment details** | The image you have open: the "Regenerate sizes + cache" button in the media modal and on the edit screen, with the image's ID beside it. |
+| **Edit Media screen** (`/wp-admin/post.php?post=<ID>&action=edit`) | The image you have open: the "Regenerate BIS Images" button in the Publish box, after "Regenerate Thumbnails" when that plugin is active. |
+| **Media modal** | The same button, below the image's fields. |
 
 The page is in the Tools menu, directly after **Better image sizes**. Enter one attachment ID or several, separated by commas or spaces, then choose **Regenerate**. The ID is in the address of the edit screen (`post.php?post=<ID>&action=edit`) and in the attachment details.
 

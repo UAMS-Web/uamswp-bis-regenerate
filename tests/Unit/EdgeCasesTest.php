@@ -38,23 +38,30 @@ it('registers the bulk action handler with its priority and argument count', fun
     (new UAMSWP_BIS_Regenerate)->register_hooks();
 });
 
-it('registers our media filter with two arguments and the removal of theirs with one', function (string $hook): void {
-    Filters\expectAdded($hook)->once()->with(Mockery::type('array'), 10, 2);
+it('registers our media filter with two arguments and the removal of theirs with one', function (string $hook, int $priority): void {
+    Filters\expectAdded($hook)->once()->with(Mockery::type('array'), $priority, 2);
     Filters\expectAdded($hook)->once()->with(Mockery::type('array'), 11, 1);
 
     (new UAMSWP_BIS_Regenerate)->register_hooks();
-})->with(['media_row_actions', 'attachment_fields_to_edit']);
+})->with([['media_row_actions', 10], ['attachment_fields_to_edit', 100]]);
 
-it('registers our row action and field with two arguments at priority 10 and the removal of theirs at 11', function (string $hook, string $ours, string $removal): void {
+it('registers our button after the removal of theirs and after Regenerate Thumbnails', function (string $hook, string $ours, int $oursPriority, string $removal): void {
     $plugin = new UAMSWP_BIS_Regenerate;
     $plugin->register_hooks();
 
-    expect(has_filter($hook, [$plugin, $ours]))->toBe(10)
+    expect(has_filter($hook, [$plugin, $ours]))->toBe($oursPriority)
         ->and(has_filter($hook, [$plugin, $removal]))->toBe(11);
 })->with([
-    ['media_row_actions', 'add_row_action', 'remove_bis_row_action'],
-    ['attachment_fields_to_edit', 'add_attachment_field', 'remove_bis_field'],
+    ['media_row_actions', 'add_row_action', 10, 'remove_bis_row_action'],
+    ['attachment_fields_to_edit', 'add_attachment_field', 100, 'remove_bis_field'],
 ]);
+
+it('registers the Publish box button after Regenerate Thumbnails, which uses priority 99', function (): void {
+    $plugin = new UAMSWP_BIS_Regenerate;
+    $plugin->register_hooks();
+
+    expect(has_action('attachment_submitbox_misc_actions', [$plugin, 'add_submit_box_button']))->toBe(100);
+});
 
 it('refuses to run without a $wpdb, or with something else in its place', function (mixed $value): void {
     if ($value === null) {
@@ -111,9 +118,11 @@ it('puts every field in the attachment button', function (): void {
     $fields = (new UAMSWP_BIS_Regenerate)->add_attachment_field([], new WP_Post((object) ['ID' => 7]));
 
     expect($fields)->toBe(['uamswp_bis_regenerate' => [
-        'label' => 'Image sizer',
+        'label' => '',
         'input' => 'html',
-        'html' => '<a class="button button-small" href="https://example.org/wp-admin/admin-post.php?action=uamswp_bis_regenerate&ids=7&n=uamswp_bis_regenerate">Regenerate sizes + cache</a><p class="description">ID 7. Deletes generated files and cached entries.</p>',
+        'html' => '<a href="https://example.org/wp-admin/admin-post.php?action=uamswp_bis_regenerate&ids=7&n=uamswp_bis_regenerate" class="button-secondary button-large" title="Clears the generated sizes and cached entries for this image, so it is resized on the next page view">Regenerate BIS Images</a>',
+        'show_in_modal' => true,
+        'show_in_edit' => false,
     ]]);
 });
 
