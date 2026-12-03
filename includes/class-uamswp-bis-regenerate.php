@@ -428,7 +428,7 @@ final class UAMSWP_BIS_Regenerate
             $messages[] = sprintf(
                 /* translators: 1: attachment IDs, 2: folder count, 3: cached entry count */
                 __('Regenerated %1$s: removed %2$d folder(s) and %3$d cached entries. They will be queued again on the next page view.', 'uamswp-bis-regenerate'),
-                implode(', ', $done),
+                implode(', ', array_map(self::image_label(...), $done)),
                 $folders,
                 $transients
             );
@@ -459,6 +459,28 @@ final class UAMSWP_BIS_Regenerate
         $class = $done === [] && ($skipped !== [] || ! isset($summary['empty'])) ? 'notice-warning' : 'notice-success';
 
         return ['class' => $class, 'messages' => $messages];
+    }
+
+    /**
+     * Names an attachment for the notice: its file name and ID, or the ID alone when it has no file.
+     *
+     * @param  int  $id  Attachment ID
+     */
+    private static function image_label(int $id): string
+    {
+        $file = get_attached_file($id);
+
+        if (! is_string($file) || $file === '') {
+            /* translators: %d: attachment ID */
+            return sprintf(__('ID %d', 'uamswp-bis-regenerate'), $id);
+        }
+
+        return sprintf(
+            /* translators: 1: file name, 2: attachment ID */
+            __('%1$s (ID %2$d)', 'uamswp-bis-regenerate'),
+            wp_basename($file),
+            $id
+        );
     }
 
     /**

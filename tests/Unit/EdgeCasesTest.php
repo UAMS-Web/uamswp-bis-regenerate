@@ -145,10 +145,11 @@ it('encodes a summary WordPress cannot encode as an empty value', function (): v
 });
 
 it('keeps one-digit IDs and ignores a list that is not an array', function (): void {
+    when('get_attached_file')->justReturn(false);
     $notice = UAMSWP_BIS_Regenerate::notice_for(['done' => [1], 'skipped' => 'x', 'folders' => 1, 'transients' => 1]);
 
     expect($notice['messages'])->toBe([
-        'Regenerated 1: removed 1 folder(s) and 1 cached entries. They will be queued again on the next page view.',
+        'Regenerated ID 1: removed 1 folder(s) and 1 cached entries. They will be queued again on the next page view.',
     ]);
 });
 
@@ -156,11 +157,12 @@ it('escapes the translated notice lines and joins them with a line break', funct
     when('current_user_can')->justReturn(true);
     when('sanitize_text_field')->returnArg();
     when('wp_unslash')->returnArg();
+    when('get_attached_file')->justReturn(false);
     when('__')->alias(fn (string $text): string => '<'.$text);
     when('esc_html')->alias(fn (string $text): string => htmlspecialchars($text, ENT_QUOTES));
     Functions\expect('wp_kses')
         ->once()
-        ->with('&lt;Regenerated 12: removed 0 folder(s) and 0 cached entries. They will be queued again on the next page view.<br>&lt;Skipped 99: not an image attachment on this site.', ['br' => []])
+        ->with('&lt;Regenerated &lt;ID 12: removed 0 folder(s) and 0 cached entries. They will be queued again on the next page view.<br>&lt;Skipped 99: not an image attachment on this site.', ['br' => []])
         ->andReturn('KSES');
     $_GET[UAMSWP_BIS_Regenerate::NOTICE_ARG] = (string) json_encode(['done' => [12], 'skipped' => [99]]);
 

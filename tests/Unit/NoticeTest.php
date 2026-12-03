@@ -13,6 +13,9 @@ use function Brain\Monkey\Functions\when;
 beforeEach(function (): void {
     stubTranslationFunctions();
     stubEscapeFunctions();
+    when('get_attached_file')->alias(fn (int $id): string|false => $id === 15 ? false : '/var/www/uploads/2026/photo-'.$id.'.jpg');
+    when('wp_basename')->alias(fn (string $path): string => basename($path));
+
     $_GET = [];
 });
 
@@ -25,8 +28,32 @@ it('reports what was regenerated', function (): void {
 
     expect($notice['class'])->toBe('notice-success')
         ->and($notice['messages'])->toBe([
-            'Regenerated 12, 34: removed 1 folder(s) and 5 cached entries. They will be queued again on the next page view.',
+            'Regenerated photo-12.jpg (ID 12), photo-34.jpg (ID 34): removed 1 folder(s) and 5 cached entries. They will be queued again on the next page view.',
         ]);
+});
+
+it('names an image by its file name and ID', function (): void {
+    $notice = UAMSWP_BIS_Regenerate::notice_for(['done' => [12], 'folders' => 1, 'transients' => 6]);
+
+    expect($notice['messages'])->toBe([
+        'Regenerated photo-12.jpg (ID 12): removed 1 folder(s) and 6 cached entries. They will be queued again on the next page view.',
+    ]);
+});
+
+it('names an image with no file by its ID alone', function (mixed $file): void {
+    when('get_attached_file')->justReturn($file);
+
+    $notice = UAMSWP_BIS_Regenerate::notice_for(['done' => [12, 34], 'folders' => 0, 'transients' => 0]);
+
+    expect($notice['messages'])->toBe([
+        'Regenerated ID 12, ID 34: removed 0 folder(s) and 0 cached entries. They will be queued again on the next page view.',
+    ]);
+})->with(['no file' => [false], 'an empty path' => ['']]);
+
+it('keeps the skipped IDs as they are', function (): void {
+    $notice = UAMSWP_BIS_Regenerate::notice_for(['done' => [12], 'skipped' => [99, 100], 'folders' => 0, 'transients' => 0]);
+
+    expect($notice['messages'][1])->toBe('Skipped 99, 100: not an image attachment on this site.');
 });
 
 it('warns when every ID was skipped', function (): void {
@@ -67,7 +94,7 @@ it('ignores values in a tampered summary that are not counts or IDs', function (
     ]);
 
     expect($notice['messages'])->toBe([
-        'Regenerated 12: removed 0 folder(s) and 0 cached entries. They will be queued again on the next page view.',
+        'Regenerated photo-12.jpg (ID 12): removed 0 folder(s) and 0 cached entries. They will be queued again on the next page view.',
     ]);
 });
 

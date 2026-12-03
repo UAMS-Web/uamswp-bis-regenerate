@@ -72,6 +72,18 @@ msgstr ""
 msgid "You are not allowed to regenerate images."
 msgstr ""
 
+#. translators: %d: attachment ID
+#: includes/class-uamswp-bis-regenerate.php:475
+#, php-format
+msgid "ID %d"
+msgstr ""
+
+#. translators: 1: file name, 2: attachment ID
+#: includes/class-uamswp-bis-regenerate.php:480
+#, php-format
+msgid "%1$s (ID %2$d)"
+msgstr ""
+
 #. translators: 1: attachment IDs, 2: folder count, 3: cached entry count
 #: includes/class-uamswp-bis-regenerate.php:383
 #, php-format
