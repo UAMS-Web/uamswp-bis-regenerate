@@ -58,7 +58,7 @@ it('leaves the row actions alone for a non-image or a user who cannot regenerate
     'not an image' => [true, false],
 ]);
 
-it('adds the button to the attachment details with the ID', function (): void {
+it('adds the button to the media modal only, without a label or the ID', function (): void {
     when('current_user_can')->justReturn(true);
     when('wp_attachment_is_image')->justReturn(true);
 
@@ -69,9 +69,42 @@ it('adds the button to the attachment details with the ID', function (): void {
     assert(is_array($field));
 
     expect($field['input'])->toBe('html')
+        ->and($field['label'])->toBe('')
+        ->and($field['show_in_modal'])->toBeTrue()
+        ->and($field['show_in_edit'])->toBeFalse()
         ->and($field['html'])->toContain('ids=42')
-        ->and($field['html'])->toContain('ID 42.');
+        ->and($field['html'])->toContain('class="button-secondary button-large"')
+        ->and($field['html'])->toContain('title="')
+        ->and($field['html'])->toContain('>Regenerate BIS Images</a>')
+        ->and($field['html'])->not->toContain('ID 42');
 });
+
+it('adds the button to the Publish box in its own section', function (): void {
+    when('current_user_can')->justReturn(true);
+    when('wp_attachment_is_image')->justReturn(true);
+
+    ob_start();
+    (new UAMSWP_BIS_Regenerate)->add_submit_box_button(bis_attachment(42));
+    $html = (string) ob_get_clean();
+
+    expect($html)->toStartWith('<div class="misc-pub-section misc-pub-uamswp-bis-regenerate"><a href="')
+        ->and($html)->toContain('ids=42')
+        ->and($html)->toContain('class="button-secondary button-large"')
+        ->and($html)->toEndWith('>Regenerate BIS Images</a></div>');
+});
+
+it('leaves the Publish box alone for a non-image or a user who cannot regenerate', function (bool $can, bool $image): void {
+    when('current_user_can')->justReturn($can);
+    when('wp_attachment_is_image')->justReturn($image);
+
+    ob_start();
+    (new UAMSWP_BIS_Regenerate)->add_submit_box_button(bis_attachment(42));
+
+    expect((string) ob_get_clean())->toBe('');
+})->with([
+    'not allowed' => [false, true],
+    'not an image' => [true, false],
+]);
 
 it('leaves the attachment fields alone for a user who cannot regenerate', function (): void {
     when('current_user_can')->justReturn(false);
