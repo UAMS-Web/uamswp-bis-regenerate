@@ -4,10 +4,13 @@
 
 # Keep-list for the GitHub download (the keep-the-download-to-what-runs rule): every
 # top-level entry is left out of `git archive`, then each path the plugin runs is put
-# back. A new runtime folder needs its `-export-ignore` line in the same change;
-# scripts/check-download-archive.mjs (the download-archive CI job) fails otherwise.
+# back, plus LICENSE, since the GPL asks that recipients get a copy. A new runtime
+# folder needs its `-export-ignore` line in the same change: nothing else puts it in
+# the download. scripts/check-download-archive.mjs (the download-archive CI job) fails
+# on configuration, documentation, tests or tooling that the keep-list lets through.
 /* export-ignore
 /.* export-ignore
+/LICENSE -export-ignore
 /includes -export-ignore
 /uamswp-bis-regenerate.php -export-ignore
 /uninstall.php -export-ignore

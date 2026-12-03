@@ -113,3 +113,13 @@ Every entry heading is `## YYYY-MM-DD`, a space, and a short title. Leave exactl
 **Rejected.** Keeping the lookup section in the README, which is searchable by a web search while a wiki of this size is not indexed by search engines; the move accepts that cost. Also rejected: GitHub Pages, which would index the pages but adds a site for three short sections.
 
 **Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/52
+
+## 2026-12-03 The download carries `LICENSE` (#71)
+
+**Decision.** The download keep-list holds `LICENSE` beside the runtime files.
+
+**Why.** The GPL asks that recipients get a copy of the license, and the release ZIP is how a site that installs by hand receives the plugin.
+
+**Rejected.** Also shipping `readme.txt` and the translation template, which the plugin does not run and the license does not ask for.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/71
