@@ -2,4 +2,4 @@
 
 Edit these pages in [`docs/wiki/`](https://github.com/UAMS-Web/uamswp-bis-regenerate/tree/main/docs/wiki) through a pull request; edits made in the wiki are overwritten by the next publish.
 
-Written against v1.2.0.
+Written against v1.2.1.

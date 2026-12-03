@@ -4,7 +4,7 @@ Tags: images, better image sizes, media, cache
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -28,6 +28,9 @@ Users with `manage_options` or `regenerate_images` can run it. It requires the B
 2. Deploy the plugin folder to `/wp-content/plugins/` and activate it on the Plugins screen.
 
 == Changelog ==
+
+= 1.2.1 =
+* Changed: the download and the release ZIP include the `LICENSE` file.
 
 = 1.2.0 =
 * New: an image is regenerated automatically when Enable Media Replace replaces it, through "Upload a new file" or "Remove background", from the Edit Media screen or the Media Library row. Nothing changes when that plugin is inactive.
