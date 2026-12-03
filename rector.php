@@ -50,7 +50,6 @@ return RectorConfig::configure()
         codingStyle: true,
         typeDeclarations: true,
         privatization: true,
-        earlyReturn: true,
     )
     ->withPhpVersion(PhpVersion::PHP_82)
     ->withPhpSets()
