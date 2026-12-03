@@ -4,7 +4,7 @@ Tags: images, better image sizes, media, cache
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -29,7 +29,7 @@ Users with `manage_options` or `regenerate_images` can run it. It requires the B
 
 == Changelog ==
 
-= Unreleased =
+= 1.2.0 =
 * New: an image is regenerated automatically when Enable Media Replace replaces it, through "Upload a new file" or "Remove background", from the Edit Media screen or the Media Library row. Nothing changes when that plugin is inactive.
 * Changed: the result notice names each regenerated image by file name and ID, for example "photo.jpg (ID 12)".
 * New: a "Regenerate BIS Images" button in the Publish box of the Edit Media screen, after "Regenerate Thumbnails". The media modal keeps the button without a label or the image ID.
