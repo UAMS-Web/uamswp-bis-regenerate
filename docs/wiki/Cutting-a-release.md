@@ -13,7 +13,7 @@ To build the ZIP locally, run `node scripts/build-zip.mjs --version 1.2.3`. It l
 
 ## What the ZIP holds
 
-`.gitattributes` is a keep-list: the ZIP, like a GitHub download, holds only `uamswp-bis-regenerate.php`, `uninstall.php` and `includes/`. A new runtime folder needs its `-export-ignore` line in the same change; `node scripts/check-download-archive.mjs` fails otherwise.
+`.gitattributes` is a keep-list: the ZIP, like a GitHub download, holds only `uamswp-bis-regenerate.php`, `uninstall.php`, `includes/` and `LICENSE`, which ships because the GPL asks that recipients get a copy. A new runtime folder needs its `-export-ignore` line in the same change, or the download leaves it out; `node scripts/check-download-archive.mjs` reports files that should not ship, not a runtime file that is missing.
 
 ## Reference
 
