@@ -1,0 +1,15 @@
+<?php
+// var_dump(1); eval('x'); die;
+/* print_r(1); */
+/** dd(1) */
+$a = 'var_dump(1) and die';
+$b = "dump(1) {$a}";
+$c = <<<TXT
+var_export(1); eval('x');
+TXT;
+$this->dump(1);
+Debug::dd(1);
+$o?->print_r(1);
+function dump($x) {}
+$d = new dump();
+defined('ABSPATH') || exit;
