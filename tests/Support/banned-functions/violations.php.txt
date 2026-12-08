@@ -1,0 +1,10 @@
+<?php
+eval('1;');
+var_dump(1);
+print_r(1);
+var_export(1);
+dd(1);
+dump(1);
+die;
+\var_dump(2);
+DIE('x');
