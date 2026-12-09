@@ -31,7 +31,7 @@ env:
 jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.23.2
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.28.1
     with:
       # Mutation testing runs over the plugin's source: the changed files on a pull request or a
       # push, everything on a manual run. The main plugin file holds only the bootstrap require and
