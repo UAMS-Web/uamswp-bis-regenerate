@@ -72,7 +72,7 @@ finds. Point WP_TESTS_DB_NAME at a database you can afford to lose.
 
 ## FAIL: files in the download are not what the plugin runs
 
-`node scripts/check-download-archive.mjs`, the download-archive check in CI, or `node scripts/build-zip.mjs` ends with a failure naming the offending paths (`not for the download: <path>`).
+`node .claude/skills/download-archive-check/check-download-archive.mjs`, the download-archive check in CI, or `node scripts/build-zip.mjs` ends with a failure naming the offending paths (`not for the download: <path>`).
 
 **Cause:** a keep-list line in `.gitattributes` puts back a path that is configuration, documentation, tests or build tooling, or the first two deny lines (`/* export-ignore` and `/.* export-ignore`) were removed.
 

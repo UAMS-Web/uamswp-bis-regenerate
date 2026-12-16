@@ -5,7 +5,8 @@
 // what a branch download holds: only what the plugin runs. Nothing is committed;
 // the ZIP lands in build/ (ignored) and the release workflow attaches it to a
 // GitHub release. The finished ZIP is then read back and every path in it is put
-// through the same offending-path rules scripts/check-download-archive.mjs applies,
+// through the same offending-path rules the download-archive check applies
+// (.claude/skills/download-archive-check/check-download-archive.mjs, synced),
 // so a ZIP that holds a file the plugin does not run fails the build.
 //
 // Usage: node scripts/build-zip.mjs [ref] [--version <version>]
@@ -18,7 +19,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { offendingPaths } from './check-download-archive.mjs';
+import { offendingPaths } from '../.claude/skills/download-archive-check/check-download-archive.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const slug = 'uamswp-bis-regenerate';
