@@ -6,8 +6,9 @@
 # top-level entry is left out of `git archive`, then each path the plugin runs is put
 # back, plus LICENSE, since the GPL asks that recipients get a copy. A new runtime
 # folder needs its `-export-ignore` line in the same change: nothing else puts it in
-# the download. scripts/check-download-archive.mjs (the download-archive CI job) fails
-# on configuration, documentation, tests or tooling that the keep-list lets through.
+# the download. The download-archive CI job (the synced
+# .claude/skills/download-archive-check/check-download-archive.mjs) fails on
+# configuration, documentation, tests or tooling that the keep-list lets through.
 /* export-ignore
 /.* export-ignore
 /LICENSE -export-ignore

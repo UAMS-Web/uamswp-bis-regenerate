@@ -21,7 +21,7 @@ jobs:
         with:
           node-version: '22'
       - name: Check the download archive
-        run: node scripts/check-download-archive.mjs
+        run: node .claude/skills/download-archive-check/check-download-archive.mjs
       - name: Build the ZIP from the tag
         run: node scripts/build-zip.mjs "$GITHUB_REF_NAME" --version "${GITHUB_REF_NAME#v}"
       - name: Attach the ZIP to the release
