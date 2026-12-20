@@ -59,11 +59,5 @@
         "test:pint": "Pint in check mode.",
         "mutate": "Mutation testing over includes/, the plugin's source; it names every Unit test file, because a bare run maps no test to a mutant (all untested), so a new Unit test file is added to the script. The shared chain adds --min=100 and narrows --path to the changed files.",
         "test:phpcs": "WordPressCS security sniffs only."
-    },
-    "repositories": [{
-        "name": "patches-pest-plugin-mutate",
-        "type": "vcs",
-        "url": "https://github.com/UAMS-Web/patches-pest-plugin-mutate.git",
-        "no-api": true
-    }]
+    }
 }
