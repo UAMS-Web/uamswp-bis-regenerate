@@ -5,7 +5,7 @@ declare(strict_types=1);
 /**
  * `composer mutate` and the instrument check name their test files from one list. A file missing
  * from that list leaves its mutants untested, so every
- * test file in the folder has to be in it. The list also holds files from subfolders.
+ * test file in the folder has to be in it. The list also holds files from nested folders.
  */
 it('names every Unit test file for the mutation run', function (): void {
     $root = dirname(__DIR__, 2);
