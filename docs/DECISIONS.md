@@ -133,3 +133,13 @@ Every entry heading is `## YYYY-MM-DD`, a space, and a short title. Leave exactl
 **Rejected.** Keeping the list in `composer.json`, which a new test file can be left out of. Moving `antecedent/patchwork` to 2.2.6 or later in this change: it changes a dependency, and the list would still need an edit for each new test file.
 
 **Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/118
+
+## 2026-12-27 The integration suite also runs at the floor, WordPress 6.8 on PHP 8.2 (#117)
+
+**Decision.** `integration` gains a third leg, WordPress 6.8 on PHP 8.2, single site. `CI` needs it through the `integration` job. `tests/Integration/composer.json` resolves against PHP 8.2 (`config.platform.php` is `8.2.0`), and all three legs install that one lock file. The floor leg does not install the root Composer setup, whose tools need PHP 8.4. `wp-phpunit` stays at `~7.1.0` on every leg.
+
+**Why.** Static analysis against 6.8 stubs and a PHP 8.2 syntax check run no code, so nothing showed that the plugin works on the versions its header declares. `UAMS-Web/wordpress-plugin-template#116` made the same choice for new plugins.
+
+**Rejected.** The shared chain's `integration: true`, which has no multisite leg. Lowering the root setup to PHP 8.2, which would hold back the Unit suite's tools for a job that does not use them.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/117

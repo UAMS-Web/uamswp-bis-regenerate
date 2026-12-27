@@ -33,8 +33,8 @@ updates:
           - patch
     ignore:
       # wp-phpunit tracks WordPress core, and tests/Integration/composer.json pins it to ~7.1.0
-      # to match the WordPress version the CI job downloads (WP_VERSION in ci.yml, which must
-      # move with it). Lift this ignore, with that pin, when the sites move to 7.2.
+      # to match the WordPress version the CI job downloads (`wordpress` on the first two
+      # `integration` legs in ci.yml, which must move with it). Lift this ignore, with that pin, when the sites move to 7.2.
       - dependency-name: wp-phpunit/wp-phpunit
         versions: ['>=7.2.0']
 

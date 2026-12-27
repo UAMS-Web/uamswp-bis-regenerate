@@ -3,13 +3,18 @@ description: Install PHP (8.4 by default), restore the Composer cache, and insta
 
 # Template: .claude/skills/code-quality/templates/setup-action.yml in
 # UAMS-Web/uams-claude-skills, copied to .github/actions/setup/action.yml. The default is
-# the development PHP; the floor (8.2) is checked by the floor-lint job, not here.
+# the development PHP. The floor (8.2) is checked by the floor-lint job, and by the floor leg of
+# `integration`, which passes `php-version` and turns `root` off.
 
 inputs:
   php-version:
     description: The PHP version to install.
     required: false
     default: '8.4'
+  root:
+    description: Install the root Composer setup. Its development tools need PHP 8.4, so a job on an older PHP turns it off.
+    required: false
+    default: 'true'
   coverage:
     description: The coverage driver to install, as shivammathur/setup-php names it. `none` for every job except the one that runs mutation testing, which passes `pcov`.
     required: false
@@ -38,5 +43,6 @@ runs:
         restore-keys: composer-${{ runner.os }}-
 
     - name: Install Composer dependencies
+      if: inputs.root == 'true'
       shell: bash
       run: composer install --no-interaction --no-progress --prefer-dist
