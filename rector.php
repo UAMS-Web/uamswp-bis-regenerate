@@ -8,6 +8,7 @@
 declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\ClassMethod\LocallyCalledStaticMethodToNonStaticRector;
+use Rector\CodeQuality\Rector\Expression\InlineIfToExplicitIfRector;
 use Rector\CodingStyle\Rector\FuncCall\VersionCompareFuncCallToConstantRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ConstFetch\RemovePhpVersionIdCheckRector;
@@ -31,6 +32,8 @@ return RectorConfig::configure()
         // WordPress matches hook callbacks by identity: a first-class callable silently
         // breaks remove_action() (D-016 in aether-wordpress-migration-api).
         ArrayToFirstClassCallableRector::class,
+        // WordPress files open with `defined('ABSPATH') || exit;`; this rule would rewrite that line as an if block.
+        InlineIfToExplicitIfRector::class,
         // The floor guard in the main file is deliberate: it protects a site downgraded
         // underneath an active plugin.
         UnwrapFutureCompatibleIfPhpVersionRector::class => [__DIR__.'/uamswp-bis-regenerate.php'],
