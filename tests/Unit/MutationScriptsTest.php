@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 /**
  * `composer mutate` and the instrument check name their test files from one list. A file missing
- * from that list leaves its mutants untested, so the list is compared with the folder.
+ * from that list leaves its mutants untested, so every
+ * test file in the folder has to be in it. The list also holds files from subfolders.
  */
 it('names every Unit test file for the mutation run', function (): void {
     $root = dirname(__DIR__, 2);
@@ -15,7 +16,7 @@ it('names every Unit test file for the mutation run', function (): void {
     );
 
     expect($expected)->toContain('tests/Unit/MutationScriptsTest.php', 'tests/Unit/BannedFunctionsTest.php')
-        ->and($listed)->toEqualCanonicalizing($expected);
+        ->and($listed)->toContain(...$expected);
 });
 
 it('runs the mutation scripts from Composer', function (string $script): void {
