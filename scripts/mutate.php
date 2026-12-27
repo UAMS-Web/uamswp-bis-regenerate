@@ -7,7 +7,6 @@ declare(strict_types=1);
  *
  * Usage: composer mutate [-- <pest arguments>]
  */
-
 chdir(dirname(__DIR__));
 
 $tests = require __DIR__.'/mutation-test-files.php';

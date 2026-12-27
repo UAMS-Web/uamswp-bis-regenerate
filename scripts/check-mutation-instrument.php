@@ -10,7 +10,6 @@ declare(strict_types=1);
  *
  * Usage: composer test:mutation-instrument
  */
-
 chdir(dirname(__DIR__));
 
 $command = [PHP_BINARY, '.claude/skills/pcov-setup/scripts/check-mutation-instrument.php'];
