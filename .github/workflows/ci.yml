@@ -24,10 +24,6 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  # The WordPress minor the sites run; tests/Integration/composer.json pins wp-phpunit to it.
-  WP_VERSION: '7.1'
-
 jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
@@ -57,14 +53,20 @@ jobs:
       pest-command: composer test:unit
 
   integration:
-    name: Integration (WordPress ${{ matrix.wp-version-label }}, ${{ matrix.multisite == '1' && 'multisite' || 'single site' }})
+    name: Integration (${{ matrix.name }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        multisite: ['0', '1']
-        wp-version-label: ['7.1']
+        # WordPress 7.1 is the minor the sites run; tests/Integration/composer.json pins wp-phpunit to it.
+        # The last leg is the plugin's declared floor, `Requires at least` and `Requires PHP`
+        # (docs/DECISIONS.md). It skips the root Composer install: the root development tools need
+        # PHP 8.4, and the suite runs from tests/Integration's own setup.
+        include:
+          - { name: 'WordPress 7.1, single site', multisite: '0', wordpress: '7.1', php: '8.4', root: 'true' }
+          - { name: 'WordPress 7.1, multisite', multisite: '1', wordpress: '7.1', php: '8.4', root: 'true' }
+          - { name: 'floor: WordPress 6.8 on PHP 8.2', multisite: '0', wordpress: '6.8', php: '8.2', root: 'false' }
     services:
       mysql:
         image: mysql:8.0
@@ -85,9 +87,13 @@ jobs:
       WP_TESTS_DB_PASSWORD: root
       WP_TESTS_DB_HOST: 127.0.0.1:3306
       WP_MULTISITE: ${{ matrix.multisite }}
+      WP_VERSION: ${{ matrix.wordpress }}
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
+        with:
+          php-version: ${{ matrix.php }}
+          root: ${{ matrix.root }}
       - run: composer setup:integration --no-interaction --no-progress
 
       - name: Download WordPress ${{ env.WP_VERSION }}
