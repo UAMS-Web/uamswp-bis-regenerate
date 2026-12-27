@@ -9,7 +9,7 @@ The plugin is public and runs its checks in GitHub Actions, from `.github/workfl
 | `spell` | `npm ci`, then `npm run spell` | cspell over the repository with `cspell.json` and `project-words.txt`. It refuses a run that checked fewer than 20 files. A flagged word is reworded first; a dictionary entry needs a stated reason. |
 | `CI` | Reads the results of `checks`, `integration` and `spell` | The one check a ruleset requires from this workflow. It runs `if: always()` and fails unless every needed job reports `success`; a `skipped` or `cancelled` job fails it. |
 
-Two more workflows run on pull requests: `pr-body-checks.yml` reports the `Attribution footer` and `Closing keywords` checks, and `assign-author.yml` assigns the pull request, and the issues it closes, to its author.
+Four more workflows run on pull requests: `pr-body-checks.yml` reports the `Attribution footer` and `Closing keywords` checks, `check-commit-session-links.yml` reads the commit messages for a link to a tool session, `check-pr-em-dashes.yml` reads the title, body and commit messages for an em dash, and `assign-author.yml` assigns the pull request, and the issues it closes, to its author.
 
 The setup action (`.github/actions/setup/action.yml`) installs PHP 8.4 and the locked Composer dependencies. PHPStan scans `wp-phpunit`'s classes from the Integration setup, so `composer stan` installs that setup first.
 

@@ -123,3 +123,13 @@ Every entry heading is `## YYYY-MM-DD`, a space, and a short title. Leave exactl
 **Rejected.** Also shipping `readme.txt` and the translation template, which the plugin does not run and the license does not ask for.
 
 **Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/71
+
+## 2026-12-26 The mutation run and its launch check name the Unit test files from one list (#118)
+
+**Decision.** `scripts/mutation-test-files.php` finds every `*Test.php` under `tests/Unit` when a run starts and stops when there is none. `composer mutate` and the new `composer test:mutation-instrument` both name those files. The shared chain runs the second in place of its bare launch check.
+
+**Why.** The bare check lets Pest scan `tests/`, which Patchwork cannot read under Pest's mutation wrapper, so the weekly run stopped before it tested a mutant. `composer mutate` names its files and does not scan, so the check was testing an invocation that is not used here. The list written into `composer.json` had also lost `BannedFunctionsTest.php`.
+
+**Rejected.** Keeping the list in `composer.json`, which a new test file can be left out of. Moving `antecedent/patchwork` to 2.2.6 or later in this change: it changes a dependency, and the list would still need an edit for each new test file.
+
+**Companion.** https://github.com/UAMS-Web/uamswp-bis-regenerate/issues/118

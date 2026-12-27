@@ -47,7 +47,11 @@
         "pint": "pint",
         "test:pint": "pint --test",
         "test:phpcs": "phpcs",
-        "mutate": "pest tests/Unit/AdminUiTest.php tests/Unit/DependabotTest.php tests/Unit/EdgeCasesTest.php tests/Unit/FolderTest.php tests/Unit/HooksTest.php tests/Unit/BisLinkTest.php tests/Unit/NoticeTest.php tests/Unit/ParseIdsTest.php tests/Unit/PluginFileTest.php tests/Unit/PluginHeaderTest.php tests/Unit/RegenerateTest.php tests/Unit/RepositoryFilesTest.php tests/Unit/RequestTest.php tests/Unit/TransientsTest.php tests/Unit/UninstallTest.php tests/Unit/WikiPagesTest.php --mutate --path=includes"
+        "mutate": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php scripts/mutate.php"
+        ],
+        "test:mutation-instrument": "@php scripts/check-mutation-instrument.php"
     },
     "scripts-descriptions": {
         "setup:integration": "Install the Integration suite's own Composer setup (PHPUnit 9.6, wp-phpunit, the polyfills).",
@@ -57,7 +61,8 @@
         "stan": "PHPStan at the level in phpstan.neon.dist, after installing the Integration setup it scans wp-phpunit from.",
         "test:refactor": "Rector dry run (the gate).",
         "test:pint": "Pint in check mode.",
-        "mutate": "Mutation testing over includes/, the plugin's source; it names every Unit test file, because a bare run maps no test to a mutant (all untested), so a new Unit test file is added to the script. The shared chain adds --min=100 and narrows --path to the changed files.",
+        "mutate": "Mutation testing over includes/, the plugin's source; it names every Unit test file, found at run time, because a bare run maps no test to a mutant (all untested). The shared chain adds --min=100 and narrows --path to the changed files.",
+        "test:mutation-instrument": "Check that a mutant child can run the test files composer mutate names; the CI mutation job runs this first.",
         "test:phpcs": "WordPressCS security sniffs only."
     }
 }
