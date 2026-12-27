@@ -1,0 +1,32 @@
+name: Launch check probe
+
+# Scratch, for UAMS-Web/uamswp-bis-regenerate#118: shows that `composer test:mutation-instrument`
+# passes on a sound installation and fails when a mutant child cannot launch. Never merged.
+on:
+  push:
+    branches: [scratch-118-launch-check]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Launch check passes, then fails
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: A sound installation passes
+        run: composer test:mutation-instrument
+      - name: A child that cannot launch fails the check
+        run: |
+          # The plugin's own launch guard is taken away, then Pest is made impossible to start.
+          files=$(grep -rl canLaunchMutantProcess vendor/pestphp/pest-plugin-mutate/src)
+          echo "Guard found in: $files"
+          sed -i 's/canLaunchMutantProcess/guardRemovedForThisProbe/g' $files
+          chmod a-x vendor/bin/pest
+          code=0
+          composer test:mutation-instrument || code=$?
+          echo "exit status: $code"
+          [ "$code" -eq 1 ] || { echo "::error::expected exit status 1, got $code"; exit 1; }
