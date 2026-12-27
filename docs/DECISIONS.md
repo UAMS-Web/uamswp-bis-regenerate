@@ -138,7 +138,7 @@ Every entry heading is `## YYYY-MM-DD`, a space, and a short title. Leave exactl
 
 **Decision.** `integration` gains a third leg, WordPress 6.8 on PHP 8.2, single site. `CI` needs it through the `integration` job. `tests/Integration/composer.json` resolves against PHP 8.2 (`config.platform.php` is `8.2.0`), and all three legs install that one lock file. The floor leg does not install the root Composer setup, whose tools need PHP 8.4. `wp-phpunit` stays at `~7.1.0` on every leg.
 
-**Why.** Static analysis against 6.8 stubs and a PHP 8.2 syntax check run no code, so nothing showed that the plugin works on the versions its header declares. `UAMS-Web/wordpress-plugin-template#116` made the same choice for new plugins.
+**Why.** Static analysis against 6.8 stubs and a PHP 8.2 syntax check run no code, so nothing showed that the plugin works on the versions its header declares. New UAMS WordPress plugins start with the same floor leg.
 
 **Rejected.** The shared chain's `integration: true`, which has no multisite leg. Lowering the root setup to PHP 8.2, which would hold back the Unit suite's tools for a job that does not use them.
 
